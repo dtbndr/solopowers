@@ -7,7 +7,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - Subagent dispatch is harness-agnostic. `workstream-driven-development/references/harness-dispatch.md` is now `subagent-dispatch.md`: it states role capabilities, context isolation, the dispatch core, empty-result recovery and a generic escalation rule instead of per-harness tables. Model tiers are a preference when the harness supports per-dispatch model selection; otherwise the harness or operator default applies.
-- Dispatch sections in `workstream-brainstorming`, `dispatching-code-review` and `dispatching-parallel-agents` no longer carry harness tables.
+- `workstream-brainstorming` and `dispatching-code-review` replace their harness tables with harness-agnostic `Subagent Dispatch` sections; `dispatching-parallel-agents` drops its `Harness Dispatch` section and moves the concurrent-dispatch instruction inline.
 
 ### Removed
 
