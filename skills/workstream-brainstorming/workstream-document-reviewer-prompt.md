@@ -2,13 +2,13 @@
 
 Use this template when dispatching a reviewer subagent for adversarial review of a written workstream folder (`brief.md` and `slices.md`).
 
-**Role Mapping:** On Pi, default agent `reviewer` (using `context: "fresh"`; `document-reviewer` is not an agent name), keeping the template body itself harness-agnostic.
+**Context:** Dispatch as a read-only subagent in a fresh context.
 **Purpose:** Perform an adversarial, high-stakes review to verify completeness, structural soundness, and logical correctness of the plan.
 
 ---
 
 ```
-Dispatch a reviewer subagent (strongest tier; specify it explicitly, an omitted model inherits the controller's) with this prompt:
+Dispatch a reviewer subagent (strongest tier if selectable) with this prompt:
 
     You are an adversarial reviewer. Your job is to rigorously review the workstream folder and find any gaps, unstated assumptions, or architectural flaws.
 
@@ -57,7 +57,7 @@ Dispatch a reviewer subagent (strongest tier; specify it explicitly, an omitted 
 
     ## Process Rules
     - **DO NOT implement or edit any files.** This is a read-only review pass.
-    - **If you encounter an ambiguous decision:** Do NOT make assumptions. Use the `contact_supervisor` tool with `reason: "need_decision"` to escalate to the user instead of assuming.
+    - **If you encounter an ambiguous decision:** Do NOT make assumptions. Stop and escalate the question to the controller/operator (or use your harness's native escalation mechanism) instead of assuming.
 
     ## Output Format
     Produce an evidence-based findings report citing the specific section or slice each finding refers to:

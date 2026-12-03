@@ -81,7 +81,7 @@ digraph workstream_execution {
 }
 ```
 
-*Diagram labels describe workflow roles; see Harness Dispatch below for your harness.*
+*Diagram labels describe workflow roles; see Subagent Dispatch below.*
 
 ## Prompt Templates and Scripts
 
@@ -105,7 +105,7 @@ Detailed procedures that the controller reads fresh at specific workflow steps l
 - [references/end-smoke.md](references/end-smoke.md) - Single end-of-workstream smoke step for P0/P1 checks agents cannot do.
 - [references/final-review.md](references/final-review.md) - Final whole-workstream review, no second fix wave, and cleanup.
 - [references/isolation.md](references/isolation.md) - Branch-or-worktree choice, branch-mode rules, `log.md` setup.
-- [references/harness-dispatch.md](references/harness-dispatch.md) - Dispatch core, per-harness dispatch, empty results.
+- [references/subagent-dispatch.md](references/subagent-dispatch.md) - Role capabilities, dispatch core, empty results, escalation.
 - [references/reviewer-prompts.md](references/reviewer-prompts.md) - Rules for filling the reviewer prompt template, incl. `[SEVERITY_DEFINITIONS]`.
 - [references/resuming.md](references/resuming.md) - Resume procedure.
 - [references/verification-blocker.md](references/verification-blocker.md) - Non-waivable Final verification recovery and smoke revalidation.
@@ -124,13 +124,13 @@ Workers MUST use:
 - **Implementer and fixer subagents:** Implement and test a single slice, or fix review findings. (Standard tier; fix round 4 escalates to strongest.)
 - **Slice Reviewer, re-reviewer, and final reviewer subagents:** Evaluate requirements compliance AND code quality in a single pass. Return spec compliance (✅/❌/⚠️) and P0-P3 findings. (Strongest tier.)
 
-Tiers: **strongest** is the most capable model the harness offers; **standard** is the capable mid-tier model, cheaper than strongest. Always specify the tier explicitly when dispatching a subagent. An omitted model silently inherits the controller's session model. Tier-to-model mapping per harness: [references/harness-dispatch.md](references/harness-dispatch.md).
+Tiers: **strongest** is the most capable model the harness offers; **standard** is the capable mid-tier model, cheaper than strongest. When the harness supports per-dispatch model selection, use these tiers (respecting operator preferences); otherwise accept the harness default. Details: [references/subagent-dispatch.md](references/subagent-dispatch.md).
 
 **Turn count beats token price.** Cheap models take many more turns on multi-step work and cost more overall. Workers get the standard tier; reviewers get the strongest tier. Do not route reviews to cheaper tiers, even for small fix diffs.
 
-## Harness Dispatch
+## Subagent Dispatch
 
-How to dispatch implementer and reviewer subagents, and how they escalate, per harness: [references/harness-dispatch.md](references/harness-dispatch.md).
+How to dispatch implementer and reviewer subagents, and how they escalate: [references/subagent-dispatch.md](references/subagent-dispatch.md).
 
 ## Handling Worker Status
 
@@ -156,7 +156,7 @@ When `DONE`: Generate the review package (`bash scripts/review-package BASE HEAD
 For each slice, dispatch the worker subagent using file handoffs:
 
 - Generate a slice brief with `bash scripts/slice-brief WORKSTREAM_FILE SLICE_ID` and pass the printed file path to the worker. `SLICE_ID` must match `[A-Z][0-9]*` (e.g., `A`, `A1`, `A2`).
-- Every implementer dispatch, resume and fix round carries the dispatch core (`harness-dispatch.md`).
+- Every implementer dispatch, resume and fix round carries the dispatch core (`subagent-dispatch.md`).
 - **Test execution rule:** Run covering tests per fix round; run the full repository test suite before reporting slice DONE and before final workstream review. At slice handoff, report verified unchanged baseline failures by name and do not call the failing suite green. This reporting allowance does not waive or relax the existing all-pass final verification, final review, or finishing gates at workstream completion.
 - Provide the Objective (from the `slices.md` preamble), in-scope details, and carry-forward context from the preceding completed slice.
 - Name a report file path for the worker so detailed notes and test evidence live on disk, not in controller context.

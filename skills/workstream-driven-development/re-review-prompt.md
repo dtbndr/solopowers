@@ -1,14 +1,13 @@
 # Scoped Re-Review Prompt Template
 
-Use this template when dispatching a re-review after a fix round. The re-reviewer verifies the findings were addressed and checks the fix diff for new breakage. It is not a fresh review — the full review already happened.
+Use this template when dispatching a re-review after a fix round. See `references/subagent-dispatch.md` for dispatch rules. The re-reviewer verifies the findings were addressed and checks the fix diff for new breakage. It is not a fresh review — the full review already happened.
 
 **Purpose:** Verify each finding from the previous review was addressed, and that the fix itself broke nothing.
 
 ```
-Subagent (general-purpose):
+reviewer subagent:
   description: "Re-review Slice [SLICE_ID] fix round [ROUND]"
-  model: [MODEL — REQUIRED: strongest tier per SKILL.md Model Selection; an omitted
-         model silently inherits the session's model]
+  model: [MODEL — strongest tier if selectable, per SKILL.md Model Selection]
   prompt: |
     You are re-reviewing one slice's fix round for a workstream implementation. A previous review produced findings; an implementer has attempted to fix them. Your job is to verdict each finding and inspect the fix diff — nothing else.
 
@@ -126,7 +125,7 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: strongest tier per SKILL.md Model Selection, even for scoped
+- `[MODEL]` — strongest tier if selectable, per SKILL.md Model Selection, even for scoped
   re-reviews of small fix diffs
 - `[SLICE_ID]` — the slice identifier (e.g. `A`, `A1`); `end-smoke` in the end-smoke fix loop, where "slice brief" means the findings file
 - `[ROUND]` — current fix round number (e.g. `1`, `2`)

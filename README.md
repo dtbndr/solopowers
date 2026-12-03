@@ -14,7 +14,7 @@ Workstream folders are stored at `docs/workstreams/YYYY-MM-DD-<topic>/`. `workst
 - The operator picks a git branch or a worktree once per workstream.
 - Slice reviewers grade findings P0-P3 with evidence. Confirmed spec gaps require action, and unresolved evidence blocks completion, except an unrecoverable historical RED, which is logged as a `RED gap` for later triage. P2/P3 findings are logged and not fixed unless the operator asks. The loop has a 4-round cap; missing evidence alone does not trigger a code-fix round.
 - No per-slice smoke pause: one end-of-workstream human smoke phase follows passing Final verification and precedes final review. It covers only P0/P1 checks agents cannot do, and is skipped if none remain.
-- Strongest-tier review and standard-tier implementation are the intended model policy, subject to model selection in each harness. Dispatch sections document or link to the mechanism. Brainstorming playback and external review are opt-in (the agent recommends, the operator chooses); external review targets a package anchored to committed `brief.md` and `slices.md`, excluding `log.md`.
+- Strongest-tier review and standard-tier implementation are the preferred model policy when a harness supports per-dispatch model selection; otherwise solopowers defers to harness/operator defaults. Brainstorming playback and external review are opt-in (the agent recommends, the operator chooses); external review targets a package anchored to committed `brief.md` and `slices.md`, excluding `log.md`.
 
 ## Skills
 
@@ -80,7 +80,7 @@ MIT, see [LICENSE](LICENSE). Includes work from [obra/superpowers](https://githu
 
 ## Agent Dispatch
 
-solopowers dispatch skills include a platform routing table for Pi, claude-code, and Antigravity. Each dispatch-bearing skill (e.g., `workstream-driven-development`, `dispatching-parallel-agents`, `dispatching-code-review`, `workstream-brainstorming`) contains a dispatch section (named `## Harness Dispatch` or `## Platform-Specific Subagent Dispatch` depending on the skill) documenting or linking to the concrete dispatch mechanism for your platform. No custom agent definitions or bridge skills are needed.
+solopowers is harness-agnostic: it dispatches subagents through each harness's native mechanism and specifies role capabilities, context isolation and handoff contracts (see `workstream-driven-development/references/subagent-dispatch.md`) rather than per-platform routing tables. No custom agent definitions or bridge skills are needed.
 
 ## Pulling upstream changes
 

@@ -135,19 +135,9 @@ digraph workstream_brainstorming {
 
 **The terminal state is invoking solopowers:workstream-driven-development.** Do NOT invoke `writing-plans` or standard implementation skills.
 
-## Platform-Specific Subagent Dispatch
+## Subagent Dispatch
 
-Model tier: document-reviewer and builder-check use the strongest tier; document-writer uses the standard tier (definitions: `solopowers:workstream-driven-development` Roles and Model Selection; tier table: `solopowers:workstream-driven-development` `references/harness-dispatch.md`). Specify the tier explicitly; an omitted model inherits the controller's.
-
-Use the table below to dispatch document-writer and document-reviewer subagents on your harness:
-
-| Platform | Dispatch document-writer | Dispatch document-reviewer |
-|---|---|---|
-| Pi | default agent `delegate` (`context: "fork"`) | default agent `reviewer` (`context: "fresh"`) |
-| claude-code | `Task` tool with document-writer prompt | `Task` tool with document-reviewer prompt |
-| Antigravity | describe the document-writing task in natural language | describe the adversarial review task in natural language |
-
-On Pi, `document-writer` and `document-reviewer` are prompt roles, not agent names. Validate the defaults first: `solopowers:workstream-driven-development` `references/harness-dispatch.md`, "Pi agent names".
+Dispatch subagents with your harness's native mechanism. `document-writer` needs read, edit/write and shell access; `document-reviewer` and `builder-check` are read-only and run in a fresh context. When the harness supports per-dispatch model selection, prefer the strongest tier for `document-reviewer` and `builder-check` and the standard tier for `document-writer` (see `solopowers:workstream-driven-development` Roles and Model Selection); otherwise accept the harness default. Dispatch rules: `solopowers:workstream-driven-development` `references/subagent-dispatch.md`.
 
 ## Mandatory Internal Review & The Builder Perspective
 

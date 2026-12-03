@@ -1,7 +1,7 @@
 # Slice Reviewer Prompt Template
 
-Use this template when dispatching a reviewer subagent. See `references/harness-dispatch.md`
-for how to dispatch on your harness. The reviewer
+Use this template when dispatching a reviewer subagent. See `references/subagent-dispatch.md`
+for dispatch rules. The reviewer
 reads the slice's diff once and returns spec compliance plus severity-graded
 findings (P0-P3) and a verdict.
 
@@ -11,8 +11,7 @@ more, nothing less) and is well-built (clean, tested, maintainable)
 ```
 reviewer subagent:
   description: "Review Slice [SLICE_ID] (compliance + quality)"
-  model: [MODEL — REQUIRED: strongest tier per SKILL.md Model Selection; an omitted
-         model silently inherits the session's model]
+  model: [MODEL — strongest tier if selectable, per SKILL.md Model Selection]
   prompt: |
     You are reviewing one slice's implementation: first whether it matches its
     requirements, then whether it is well-built. This is a slice-scoped gate,
@@ -235,7 +234,7 @@ reviewer subagent:
 
 **Placeholders** (run `scripts/` helpers by their absolute path, from the working tree):
 
-- `[MODEL]` — REQUIRED: strongest tier per SKILL.md Model Selection
+- `[MODEL]` — strongest tier if selectable, per SKILL.md Model Selection
 - `[BRIEF_FILE]` — REQUIRED: the slice brief file (`bash scripts/slice-brief WORKSTREAM_FILE SLICE_ID`
   prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from
