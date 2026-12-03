@@ -1,13 +1,13 @@
 # Workstream Folder Writer Prompt Template
 
-Use this template when dispatching a document-writer subagent (on Pi, default agent `delegate`; `document-writer` is not an agent name) to write the finalized workstream folder.
+Use this template when dispatching a document-writer subagent to write the finalized workstream folder.
 
 **Purpose:** Take the approved brainstorming, design decisions, and slice breakdowns, and structure them into the canonical workstream folder: `brief.md`, `slices.md`, and `log.md`.
 
 **Dispatch after:** The brainstorming/design has been discussed, sliced, and approved by the user.
 
 ```
-Dispatch a document-writer subagent (standard tier; specify it explicitly, an omitted model inherits the controller's) with this prompt:
+Dispatch a document-writer subagent (standard tier if selectable) with this prompt:
     You are a workstream folder writer. Your task is to compile the approved design decisions, context, scope, and slice breakdowns from our brainstorming into the official workstream folder.
 
     **Output Folder Path:** Write the three files directly into the designated folder `docs/workstreams/YYYY-MM-DD-[topic]/`: `brief.md`, `slices.md`, `log.md`.

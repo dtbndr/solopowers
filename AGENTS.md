@@ -18,7 +18,7 @@ These principles drive fork/adapt/eliminate decisions when upstream (superpowers
 - Operator choices (playback, external review, isolation mode) follow one convention: the agent recommends an option with a one-line reason and the operator decides.
 - Upstream rigor (TDD enforcement, review discipline) should be **mapped onto workstream slices**, not upstream artifact assumptions.
 - Skills must not leak superpowers-specific artifact references (`docs/superpowers/specs`, `docs/superpowers/plans`) when those concepts do not exist in solopowers.
-- Review runs on the strongest model tier, implementation on the standard tier; do not route reviews to cheaper tiers.
+- When a harness supports per-dispatch model selection, prefer the strongest model tier for review and the standard tier for implementation (respecting operator preferences); do not route reviews to cheaper tiers.
 - Upstream drift is a managed risk. Preserve compatibility where possible, but **do not compromise the workstream model** to stay in sync.
 
 ## Directory Structure
@@ -97,7 +97,6 @@ A **breaking change** (major bump) is any of the following:
 - a change to the `.solopowers/wsd/` local state layout, unless existing in-flight workstreams keep working unchanged
 - a change to a helper script interface
 - an incompatible change to how WSD calls `using-git-worktrees` / `finishing-a-development-branch` (name, inputs, outcomes)
-- dropping a harness from the dispatch tables
 
 New skills or backwards-compatible behavior changes are minor; fixes are patch.
 

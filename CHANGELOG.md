@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Subagent dispatch is harness-agnostic. `workstream-driven-development/references/harness-dispatch.md` is now `subagent-dispatch.md`: it states role capabilities, context isolation, the dispatch core, empty-result recovery and a generic escalation rule instead of per-harness tables. Model tiers are a preference when the harness supports per-dispatch model selection; otherwise the harness or operator default applies.
+- Dispatch sections in `workstream-brainstorming`, `dispatching-code-review` and `dispatching-parallel-agents` no longer carry harness tables.
+
+### Removed
+
+- Pi, claude-code and Antigravity dispatch tables, the Pi agent-name validation, `contact_supervisor` and per-session model-confirmation steps, and hardcoded model names. "Dropping a harness from the dispatch tables" is no longer a breaking-change criterion in `AGENTS.md`.
+
 ## [3.3.0] - 2026-11-27
 
 ### Fixed

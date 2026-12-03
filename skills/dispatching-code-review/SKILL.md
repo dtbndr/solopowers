@@ -36,7 +36,7 @@ HEAD_SHA=$(git rev-parse HEAD)
 
 **2. Dispatch code reviewer subagent:**
 
-Dispatch a reviewer subagent, filling the template at [code-reviewer.md](code-reviewer.md). See **Harness Dispatch** below for how to dispatch on your harness.
+Dispatch a reviewer subagent, filling the template at [code-reviewer.md](code-reviewer.md). See **Subagent Dispatch** below.
 
 **Placeholders:**
 
@@ -114,10 +114,6 @@ You: [Fix progress indicators]
 
 See template at: [code-reviewer.md](code-reviewer.md)
 
-## Harness Dispatch
+## Subagent Dispatch
 
-| Harness | Dispatch reviewer |
-|---|---|
-| Pi | default agent `reviewer`, which cannot run git: write the diff to a file and name it in the dispatch (validate: `solopowers:workstream-driven-development` `references/harness-dispatch.md`, "Pi agent names" and Model tiers) |
-| claude-code | `Task` tool with reviewer prompt |
-| Antigravity | describe the review task in natural language; harness spawns dynamically |
+Dispatch a read-only reviewer subagent in a fresh context using your harness's native subagent mechanism, preferring a stronger (review-grade) model if selectable. If the reviewer cannot run git, write the diff to a file and pass its path instead of a git range.

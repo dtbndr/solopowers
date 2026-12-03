@@ -18,7 +18,7 @@ Everything else enters the loop. When the initial review requires a fix round, s
 
 ## Rounds and Dispatch
 
-**Rounds 1-3 — resume the original implementer.** Send it the open findings verbatim, with the dispatch core ([harness-dispatch.md](harness-dispatch.md)); for a behavior-change fix its testing line asks for RED before the edit. Its context is intact: it knows the slice, the code, and its own choices. If your harness cannot send another message to a live subagent, dispatch a fresh implementer carrying the slice brief path, the report-file path, the findings, and the dispatch core — the report file is the persistent memory either way.
+**Rounds 1-3 — resume the original implementer.** Send it the open findings verbatim, with the dispatch core ([subagent-dispatch.md](subagent-dispatch.md)); for a behavior-change fix its testing line asks for RED before the edit. Its context is intact: it knows the slice, the code, and its own choices. If your harness cannot send another message to a live subagent, dispatch a fresh implementer carrying the slice brief path, the report-file path, the findings, and the dispatch core — the report file is the persistent memory either way.
 
 **Round 4 — dispatch a fresh implementer on the strongest tier** (the one exception to fixers running on the standard tier; per SKILL.md's Model Selection), with the slice brief path, the report-file path, the open findings, the dispatch core, and this framing: "A prior implementer attempted this slice 3 times; you own it now. Read the report file for what was tried." Also dispatch fresh if the implementer is stuck or context-polluted. A loop that survives three resumes usually means the implementer cannot see its own problem — fresh eyes and a capability bump in one move.
 
