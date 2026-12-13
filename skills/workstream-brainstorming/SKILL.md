@@ -58,7 +58,7 @@ End it with its single approval question, which doubles as the opt-out: *"Shall 
 
 ## Sizing the Work and Slices
 
-- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Before slicing, check the whole ask with `solopowers:planning-milestones` (One Workstream or a Milestone); if any of its signals holds, recommend a milestone with a one-line reason and the operator decides.
+- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Before slicing, check the whole ask with `solopowers:planning-milestones` (One Workstream or a Milestone); if any of its signals holds, recommend a milestone with a one-line reason and the operator decides. On a milestone, brainstorming ends: follow that skill.
 - **Decompose into sequential slices:** Break the work into sequential slices (e.g., Slice A, Slice A1, Slice A2). Slice IDs use `[A-Z][0-9]*`; IDs do not establish ordering. Each slice can be independently developed, compiled, and tested.
 - **Slice sizing principles:** Size each slice to fit the implementer's available context and the behavior's complexity, dependencies, and verification burden—not a file-count proxy. Keep each slice cohesive and independently verifiable. Split when its objective, dependencies, or verification cannot be handled clearly in one worker context, or when it bundles several independent contracts that each need their own failing test and review (a single contract with many steps or tests stays one slice). Specify relevant evidence: meaningful RED for intentional behavior changes (a relevant existing failing test can qualify); relevant before/after evidence for pure refactors, plus targeted characterization coverage before editing whenever existing checks do not exercise a material affected contract. If a slice requires extensive explanation to be unambiguous, split it.
 - **No implementation code in the document:** Key file paths, interfaces, column names, schema definitions, test targets, and exact verification commands belong in the slices, but raw code generation is offloaded entirely to the slice implementer.
@@ -82,7 +82,7 @@ You MUST create a task for each of these items and complete them in order:
 2. **Clarifying questions** — one question per turn, open questions first. May be empty: when the why is known and nothing that changes the build is open, go straight to step 3. (Skipped with step 3 when nothing is open and there is one sensible way.)
 3. **Propose 2–3 approaches** — with trade-offs and your recommendation.
 4. **Design playback (~200 words)** — only if opted in; concise playback with opt-out before drafting. Otherwise go straight to step 5.
-5. **Write workstream folder** — dispatch a `document-writer` subagent to write `brief.md`, `slices.md`, and `log.md` under `docs/workstreams/YYYY-MM-DD-<topic>/` following [references/workstream-folder-template.md](references/workstream-folder-template.md) and commit. Pass the opt-ins (playback, external review; both off if unanswered) so the writer records them in `log.md`. Before dispatching, list every decision, assumption, rejected option and constraint settled in this session, including any stated only in chat (writer, reviewers and external reviewer have no conversation), and put the list in the summary. When the writer returns, confirm each item is in `slices.md` Assumptions and design decisions or in `brief.md`; send gaps back to the writer.
+5. **Write workstream folder** — dispatch a `document-writer` subagent to write `brief.md`, `slices.md`, and `log.md` under `docs/workstreams/YYYY-MM-DD-<topic>/` following [references/workstream-folder-template.md](references/workstream-folder-template.md) and commit. Pass the opt-ins (playback, external review; both off if unanswered) so the writer records them in `log.md`, and for a milestone workstream its `M<n>` for the `brief.md` `**Milestone**` line. Before dispatching, list every decision, assumption, rejected option and constraint settled in this session, including any stated only in chat (writer, reviewers and external reviewer have no conversation), and put the list in the summary. When the writer returns, confirm each item is in `slices.md` Assumptions and design decisions or in `brief.md`; send gaps back to the writer.
 6. **Mandatory Internal Document Review** — dispatch a `document-reviewer` subagent using `skills/workstream-brainstorming/workstream-document-reviewer-prompt.md`. This in-process gate is strict and never optional: evaluate adversarial probes and the **builder perspective** ("what would a slice implementer have to guess?"). Revise accepted issues and re-review until `Approved`. Commit the resulting workstream folder.
 7. **External review (only if opted in)** — after the internal reviewer reports `Approved` and before the operator sees `brief.md`, run the supplemental External Harness Review on the folder (see below and [references/external-review.md](references/external-review.md)).
 8. **Operator reviews `brief.md`** — ask the operator to review and approve ONLY `brief.md`; `slices.md` and `log.md` need no approval.
@@ -96,6 +96,8 @@ digraph workstream_brainstorming {
     "Clarifying questions\n(one per turn)" [shape=box];
     "Propose 2-3 approaches\n(with recommendation)" [shape=box];
     "Opt-in question\n(playback, external review)" [shape=box];
+    "One workstream?" [shape=diamond];
+    "Invoke planning-milestones" [shape=doublecircle];
     "Playback opted in?" [shape=diamond];
     "Design playback (~200 words)\n(with opt-out)" [shape=box];
     "User approves approach?" [shape=diamond];
@@ -109,7 +111,9 @@ digraph workstream_brainstorming {
     "Operator approves brief.md?" [shape=diamond];
     "Invoke workstream-driven-development" [shape=doublecircle style=filled fillcolor=lightgreen];
 
-    "Explore project context\n(look before asking)" -> "Opt-in question\n(playback, external review)";
+    "Explore project context\n(look before asking)" -> "One workstream?";
+    "One workstream?" -> "Opt-in question\n(playback, external review)" [label="yes"];
+    "One workstream?" -> "Invoke planning-milestones" [label="milestone"];
     "Opt-in question\n(playback, external review)" -> "Clarifying questions\n(one per turn)";
     "Opt-in question\n(playback, external review)" -> "Playback opted in?" [label="nothing open, one way"];
     "Opt-in question\n(playback, external review)" -> "Propose 2-3 approaches\n(with recommendation)" [label="nothing to ask, several approaches"];
@@ -134,7 +138,7 @@ digraph workstream_brainstorming {
 }
 ```
 
-**The terminal state is invoking solopowers:workstream-driven-development.** Do NOT invoke `writing-plans` or standard implementation skills.
+**The terminal state is invoking solopowers:workstream-driven-development** (or `solopowers:planning-milestones` when the ask becomes a milestone). Do NOT invoke `writing-plans` or standard implementation skills.
 
 ## Subagent Dispatch
 
@@ -155,15 +159,7 @@ Address any findings, commit the updated workstream folder, and re-review until 
 
 Runs only if the operator opted in (default off), after the internal reviewer approves and before the operator reviews `brief.md`. It reviews the workstream folder (`brief.md` + `slices.md`; `log.md` excluded). Harness A owns brainstorming, internal review, commits, package creation, report verification, finding adjudication, and WDD handoff. Harness B is an independent, user-launched reviewer session with no direct bridge; it reads only Git objects anchored at the package commit.
 
-Run these helpers by their absolute path, from the working tree you're executing in (never `cd` into the skill directory):
-- `bash scripts/external-review-workspace WORKSTREAM_FOLDER`
-- `bash scripts/external-review-package initial WORKSTREAM_FOLDER`
-  After it runs, in the same message and unprompted, quote the launch block (contents of `LAUNCH_FILE`) verbatim, including the 'Launch Harness B with:' header line, in a fenced code block, in the same message, unprompted, for the operator to paste into Harness B.
-- `external-workstream-document-reviewer-prompt.md`
-- `bash scripts/external-review-report publish PACKAGE DRAFT`
-- `bash scripts/external-review-report verify PACKAGE REPORT`
-
-For full protocol details, state machine transitions, package format, and confirmation package handling, read [references/external-review.md](references/external-review.md).
+Before running it, read [references/external-review.md](references/external-review.md): its helpers (run by their absolute path, from the working tree you're executing in), states, package format and confirmation packages. After each package, quote its launch block (`LAUNCH_FILE`) verbatim in a fenced code block, in the same message, unprompted.
 
 ## Handoff to Implementation
 
@@ -171,4 +167,4 @@ Once the folder has passed internal review and then external review (if opted in
 
 > "Workstream folder written and committed to `docs/workstreams/YYYY-MM-DD-<topic>/`. Please review `brief.md` (the only file that needs your approval) and let me know if you want any changes before we transition to `workstream-driven-development`."
 
-Wait for approval of `brief.md`. Once approved, set its `**Status**` to `Approved` and commit that path, then invoke `solopowers:workstream-driven-development`, handing over the workstream folder path; execution uses `<folder>/slices.md`, reads `<folder>/brief.md` for the acceptance boundary and final smoke checks, and writes `<folder>/log.md`.
+Wait for approval of `brief.md`. Once approved, set its `**Status**` to `Approved` and commit that path; with a `**Milestone**: M<n>` line, mark that milestone line `in progress` with a folder link in the same commit. Then invoke `solopowers:workstream-driven-development`, handing over the workstream folder path; execution uses `<folder>/slices.md`, reads `<folder>/brief.md` for the acceptance boundary and final smoke checks, and writes `<folder>/log.md`.
