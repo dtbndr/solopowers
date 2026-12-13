@@ -27,6 +27,8 @@ These do NOT make it a milestone: many files or tests touched by one contract; o
 
 When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason, naming the signal; the operator decides.
 
+Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (see Changing the split below), never a new milestone.
+
 ## Writing the Milestone
 
 1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line: what it delivers.
@@ -68,3 +70,4 @@ When none of the signals holds, it is one workstream: continue `solopowers:works
 - **Finishing one** (`workstream-driven-development`, Finish and Cleanup): mark its line `done (<h7>)`, update Next start, and set the milestone `**Status**: Done` when it was the last one.
 - **Adding one:** when a new ask serves an Active milestone's Outcome, recommend appending it to that milestone instead of opening a new one; the operator decides. Append the line and commit.
 - **Changing the split:** the operator decides; edit the Workstreams list and commit. Never renumber an existing milestone.
+- **Abandoning one:** when its branch is discarded or the operator drops it, set its line back to `planned` or mark it `dropped` (the operator decides) on the base branch, update Next start, and commit.

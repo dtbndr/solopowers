@@ -14,6 +14,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `workstream-driven-development` Finish and Cleanup marks the workstream done in its milestone file, in the same commit as the `Final review: clean` marker; a resumed, uncommitted finish commits the milestone file too.
 - `workstream-brainstorming` passes `M<n>` to the document-writer, marks the milestone line `in progress` when `brief.md` is approved, and its flow exits to `planning-milestones` when the operator chooses a milestone. The external-review helper list moves to `references/external-review.md`, which SKILL.md now says to read before running it.
 
+- Milestone workstreams: the document-writer gets the milestone file (Decisions, Scope, its line); the internal reviewer flags anything that contradicts it; a signal found inside a milestone workstream changes that milestone's split instead of opening a new one; the check reruns when later answers reveal a signal; a resumed finish never applies the milestone update twice; a discarded workstream resets its milestone line (`finishing-a-development-branch` points to `planning-milestones` "Abandoning one").
+
 ### Fixed
 
 - `workstream-brainstorming` no longer calls slices "milestones".

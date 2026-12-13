@@ -34,6 +34,7 @@ Dispatch a reviewer subagent (strongest tier if selectable) with this prompt:
     - **Final smoke checks:** lists only P0/P1 checks agents cannot perform or are not authorized to perform, or says `None`; no per-slice manual smoke test sections.
     - **Blockers visible:** any unresolved design blocker other than `None` (e.g. in the `slices.md` preamble) also appears in `brief.md` Open questions.
     - **Pointers:** has a Pointers section linking `slices.md` and `log.md`.
+    - **Milestone fit:** only if `brief.md` has a `**Milestone**: M<n>` line, read `docs/milestones/M<n>-*.md`. Flag anything in the folder that contradicts its Decisions or Scope, or goes beyond this workstream's line in its Workstreams list.
     - **No duplication:** the brief does not restate the slices or the agent preamble.
 
     ### 2. High-Level Compliance
