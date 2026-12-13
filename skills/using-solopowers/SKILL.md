@@ -33,7 +33,7 @@ These thoughts mean STOP—you're rationalizing:
 
 ## Routing
 
-**Feature work, multi-file changes** → `workstream-brainstorming` → `workstream-driven-development`
+**Feature work, multi-file changes** → `workstream-brainstorming` → `workstream-driven-development`; when the ask is too big for one workstream, `planning-milestones` first.
 
 The workstream model has four non-negotiable invariants: one canonical workstream folder (`brief.md`, the only file the operator approves, and `slices.md` and `log.md` for agents; no separate spec/plan artifacts), strictly sequential slice execution (one at a time, never parallel), one isolation unit per workstream (a branch or a worktree, the operator's choice; never per slice), and a single human smoke test at the end of the workstream, limited to P0/P1 checks agents cannot perform or are not authorized to perform (skipped when there are none).
 
@@ -52,6 +52,7 @@ The workstream model has four non-negotiable invariants: one canonical workstrea
 | Skill | Use when... |
 |---|---|
 | `workstream-brainstorming` | Multi-file changes or behavior changes that need design |
+| `planning-milestones` | An ask is too big for one workstream and needs several sequential workstreams under one milestone |
 | `workstream-driven-development` | Executing an approved workstream folder (`brief.md` + `slices.md`) slice-by-slice |
 | `using-git-worktrees` | Worktree isolation, only when the operator chooses a worktree (rather than a branch) for a workstream |
 | `finishing-a-development-branch` | Work is complete and you need to merge, PR, or clean up |

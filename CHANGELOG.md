@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `planning-milestones`: when an ask is too big for one workstream (separate acceptance boundaries, merge-before-design order, or a slice list one final review and one end smoke cannot cover), group its sequential workstreams under one milestone, `docs/milestones/M<n>-<topic>.md`. The agent writes the one-screen file itself; the operator's approval of it is the only gate, then a kickoff prompt hands off to the first workstream's brainstorming.
+
+### Changed
+
+- `workstream-brainstorming` checks the whole ask for one workstream versus a milestone before slicing, reads the milestone file for a milestone workstream, and the `brief.md` template gains an optional `**Milestone**: M<n>` line.
+- `workstream-driven-development` Finish and Cleanup marks the workstream done in its milestone file, in the same commit as the `Final review: clean` marker.
+
+### Fixed
+
+- `workstream-brainstorming` no longer calls slices "milestones".
+
 ## [4.0.0] - 2026-12-03
 
 This is a major release under the previous breaking-change rule (dropping per-harness dispatch tables); the rule itself is removed below, so later changes of this kind are minor. Upgrade note: `workstream-driven-development/references/harness-dispatch.md` is now `subagent-dispatch.md`, and the Pi, claude-code and Antigravity tables are gone. Update anything that links the old path or relies on a per-harness table.

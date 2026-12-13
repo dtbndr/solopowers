@@ -58,7 +58,8 @@ End it with its single approval question, which doubles as the opt-out: *"Shall 
 
 ## Sizing the Work and Slices
 
-- **Decompose into sequential slices:** Break the work into sequential milestones (e.g., Slice A, Slice A1, Slice A2). Slice IDs use `[A-Z][0-9]*`; IDs do not establish ordering. Each slice represents a clean milestone that can be independently developed, compiled, and tested.
+- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Before slicing, check the whole ask with `solopowers:planning-milestones` (One Workstream or a Milestone); if any of its signals holds, recommend a milestone with a one-line reason and the operator decides.
+- **Decompose into sequential slices:** Break the work into sequential slices (e.g., Slice A, Slice A1, Slice A2). Slice IDs use `[A-Z][0-9]*`; IDs do not establish ordering. Each slice can be independently developed, compiled, and tested.
 - **Slice sizing principles:** Size each slice to fit the implementer's available context and the behavior's complexity, dependencies, and verification burden—not a file-count proxy. Keep each slice cohesive and independently verifiable. Split when its objective, dependencies, or verification cannot be handled clearly in one worker context, or when it bundles several independent contracts that each need their own failing test and review (a single contract with many steps or tests stays one slice). Specify relevant evidence: meaningful RED for intentional behavior changes (a relevant existing failing test can qualify); relevant before/after evidence for pure refactors, plus targeted characterization coverage before editing whenever existing checks do not exercise a material affected contract. If a slice requires extensive explanation to be unambiguous, split it.
 - **No implementation code in the document:** Key file paths, interfaces, column names, schema definitions, test targets, and exact verification commands belong in the slices, but raw code generation is offloaded entirely to the slice implementer.
 - **Decision completeness:** All design choices that would require rework if decided wrong MUST be settled in the folder. Incidental choices (internal helpers, variable names, log message wording) are explicitly left to implementation discretion.
@@ -77,7 +78,7 @@ For the full markdown schema, section requirements, and examples, read [referenc
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits (look before asking). Then ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
+1. **Explore project context** — check files, docs, recent commits (look before asking); for a milestone workstream, read its milestone file first. Then run the milestone check (Sizing); if it stays one workstream, ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
 2. **Clarifying questions** — one question per turn, open questions first. May be empty: when the why is known and nothing that changes the build is open, go straight to step 3. (Skipped with step 3 when nothing is open and there is one sensible way.)
 3. **Propose 2–3 approaches** — with trade-offs and your recommendation.
 4. **Design playback (~200 words)** — only if opted in; concise playback with opt-out before drafting. Otherwise go straight to step 5.

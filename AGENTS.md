@@ -11,6 +11,7 @@ This file contains information for AI coding agents working on this project.
 These principles drive fork/adapt/eliminate decisions when upstream (superpowers) changes arrive:
 
 - The canonical planning artifact is one **workstream folder** with a human-readable `brief.md` (the only file the operator approves) and agent-facing `slices.md` and `log.md`. Do not reintroduce separate spec/plan artifacts.
+- A **milestone** (`docs/milestones/M<n>-<topic>.md`) is a one-screen roadmap that groups sequential workstreams when an ask is too big for one. It never holds slices or design detail, and each of its workstreams still gets its own folder. Keep it lightweight: no review subagent, one operator approval.
 - Execution is **sequential and slice-based**. Upstream changes that assume independent parallel tasks may need adaptation.
 - **One isolation unit per workstream** (a git branch or a git worktree, chosen by the operator), never per task or slice. Workspace-isolation patterns must preserve this.
 - **Human smoke testing happens once, at the end of the workstream**, limited to P0/P1 checks agents cannot perform or are not authorized to perform. Skip it when that set is empty.

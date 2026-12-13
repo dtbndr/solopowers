@@ -40,6 +40,7 @@ Only `brief.md` needs operator approval. `slices.md` and `log.md` need none.
 
 **Date**: YYYY-MM-DD
 **Status**: Planned / Approved / Done
+**Milestone**: M<n> (only when the workstream is part of a milestone; omit the line otherwise)
 
 ## Why
 2-4 lines: the problem and what the operator gets.
