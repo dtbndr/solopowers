@@ -9,7 +9,10 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 ## One Workstream or a Milestone
 
-Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that first, on the whole ask:
+Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that first, on the whole ask, after exploring context:
+
+1. **Active milestone:** if a `docs/milestones/*.md` file has `**Status**: Active` and the ask serves its Outcome, recommend adding it to that milestone (Adding one, below); the operator decides.
+2. **Size:** otherwise check the signals below.
 
 It needs a milestone when any of these holds:
 - **Separate acceptance boundaries:** two or more parts each have their own happy path and "done", and each could ship and be smoke-tested without the others (e.g. retire provider X; add provider Y; add provider Z).
@@ -28,6 +31,8 @@ These do NOT make it a milestone: many files or tests touched by one contract; o
 When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason, naming the signal; the operator decides.
 
 Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (see Changing the split below), never a new milestone.
+
+If the check flips to a milestone after a workstream folder was already committed, remove that folder (`git rm -r`) in the milestone's first commit; its useful content goes into the milestone file or into the first workstream's later brief.
 
 ## Writing the Milestone
 
@@ -67,7 +72,7 @@ Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<
 ## Workstreams in a Milestone
 
 - **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Put `**Milestone**: M<n>` under `**Status**` in `brief.md`. When `brief.md` is approved, change the milestone line's status to `in progress` and link the workstream folder, in the same commit.
-- **Finishing one** (`workstream-driven-development`, Finish and Cleanup): mark its line `done (<h7>)`, update Next start, and set the milestone `**Status**: Done` when it was the last one.
-- **Adding one:** when a new ask serves an Active milestone's Outcome, recommend appending it to that milestone instead of opening a new one; the operator decides. Append the line and commit.
-- **Changing the split:** the operator decides; edit the Workstreams list and commit. Never renumber an existing milestone.
-- **Abandoning one:** when its branch is discarded or the operator drops it, set its line back to `planned` or mark it `dropped` (the operator decides) on the base branch, update Next start, and commit.
+- **Finishing one** (`workstream-driven-development`, Finish and Cleanup): mark its line `done (<h7>)`, update Next start, and set the milestone `**Status**: Done` once every line is `done` or `dropped`.
+- **Adding one:** when a new ask serves an Active milestone's Outcome, recommend appending it to that milestone instead of opening a new one; the operator decides. Append the line, update Next start, commit, then continue `solopowers:workstream-brainstorming` for it as a milestone workstream.
+- **Changing the split:** the operator decides; edit the Workstreams list, update Next start, and commit. Never renumber an existing milestone. Then continue `solopowers:workstream-brainstorming` for the re-scoped current workstream.
+- **Abandoning one:** when its branch is discarded or the operator drops it, set its line back to `planned` or mark it `dropped` (the operator decides) on the base branch, update Next start, set the milestone `**Status**: Done` if every line is now `done` or `dropped`, and commit.
