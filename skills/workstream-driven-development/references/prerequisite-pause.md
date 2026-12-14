@@ -3,7 +3,7 @@
 Use when a workstream in progress turns out to need another change merged first: work the current workstream cannot or should not absorb, with its own acceptance boundary (for example, a worker reports `BLOCKED` because something it needs does not exist yet). The operator decides between:
 
 - **Pause:** build the prerequisite as its own workstream first, then resume this one with its remaining slices re-planned.
-- **Defer:** this workstream can meet its acceptance without it; finish this one first and do the prerequisite after. Any slice that needs the prerequisite (such as a `BLOCKED` one) is removed from or re-scoped in `slices.md` with the operator's consent; a change to `brief.md` needs their approval. Execution of this workstream then continues.
+- **Defer:** this workstream can meet its acceptance without it; finish this one first and do the prerequisite after. Any slice that needs the prerequisite (such as a `BLOCKED` one) is removed from or re-scoped in `slices.md` with the operator's consent; a change to `brief.md` needs their approval. If that slice has work past the restart point, first save it, reset and set its records aside as in Pause steps 2–4 (choosing the WIP branch name as in step 1, without the pause line). Record the deferral durably: append `Deferred prerequisite: <title>` to `<folder>/log.md` and commit it; the finish reports it ([final-review.md](final-review.md)). Execution of this workstream then continues.
 
 Pause is available only while a slice is in progress or between slices. Once every slice is `complete` (final review, end smoke), there is no pause: follow those steps' stop-for-operator-direction rules, and the operator may defer the prerequisite.
 
@@ -13,12 +13,12 @@ The rest of this file is the pause path. It relies on the ledger: completed slic
 
 ## 1. Pause
 
-Ask the operator before step 3: it resets the branch. `<ID>` is the slice in progress, or, between slices, the next slice that is not `complete`.
+Get the operator's OK before step 1: the pause resets the branch. If they decline, nothing has changed. `<ID>` is the slice in progress, or, between slices, the next slice that is not `complete`.
 
-1. **Save the slice in progress.** In the isolation unit, create `wip/<slug>-<ID>` at `HEAD` (add `-2`, `-3`, … if that branch exists from an earlier pause), switch to it, commit any uncommitted changes there by explicit path (list them with `git status --porcelain -uall`), then switch back to `ws/<slug>`. Skip if there are no commits past the restart point and no uncommitted changes (`<wip branch>` is then `none`).
-2. **Record it, before any reset.** Append to `<workspace>/progress.md` the workstream-level line `Paused for prerequisite — <title> (slice <ID>; base <base branch>; work saved at <wip branch>; reset to <restart7>)`, where `<base branch>` is the branch this workstream merges into.
+1. **Record it first.** Choose the WIP branch name, `wip/<slug>-<ID>` (add `-2`, `-3`, … if that branch exists from an earlier pause), or `none` when there are no commits past the restart point and no uncommitted changes. Append to `<workspace>/progress.md` the workstream-level line `Paused for prerequisite — <title> (slice <ID>; base <base branch>; work saved at <wip branch>; reset to <restart7>)`, where `<base branch>` is the branch this workstream merges into.
+2. **Save the slice in progress.** In the isolation unit, create the WIP branch at `HEAD`, switch to it, commit any uncommitted changes there by explicit path (list them with `git status --porcelain -uall`), then switch back to `ws/<slug>`. Skip when it is `none`.
 3. **Reset to the restart point.** Confirm the WIP branch holds the slice's commits and changes, then `git reset --hard <restart point>`. Only completed slices (and any earlier re-plan) remain on `ws/<slug>`.
-4. **Set aside the slice's workspace files.** Move `<workspace>` files written for that slice's attempt (such as `findings-<ID>.md`) into `<workspace>/paused-<ID>/` (same suffix as the WIP branch), so resume cannot route from them. Move that slice's lines in `p2p3.md` and `red-gaps.md` there too; its ledger annotations (`Ruling (user)`, `⚠️ resolved`) from before the pause no longer apply, here or in the final review.
+4. **Set aside the slice's workspace files.** Move `<workspace>` files written for that slice's attempt (such as `findings-<ID>.md`) into `<workspace>/paused-<ID>/` (same suffix as the WIP branch), so resume cannot route from them. Move that slice's lines in `p2p3.md` and `red-gaps.md` there too; its ledger annotations (`Ruling (user)`, `⚠️ resolved`) written before the pause line that names it no longer apply, here or in the final review.
 5. **Leave the unit.** The tree is clean, so switching to the base branch is safe in branch mode; in worktree mode leave the worktree as it is. Do not change this workstream's `brief.md` or `log.md`.
 
 Only after this step, if the workstream belongs to a milestone, add the prerequisite's line above this one in the milestone file and commit it on the base branch (`solopowers:planning-milestones`, Workstreams in a Milestone). Then the prerequisite goes through `solopowers:workstream-brainstorming` and `solopowers:workstream-driven-development` from the base branch like any workstream, and merges.
@@ -26,6 +26,8 @@ Only after this step, if the workstream belongs to a milestone, add the prerequi
 ## 2. Resume and Re-plan
 
 On resume ([resuming.md](resuming.md)), a `Paused for prerequisite` line with no later `Re-planned after prerequisite` line routes here, before any per-slice routing. Every step is safe to repeat after an interrupted session.
+
+0. **Finish an interrupted pause.** If `ws/<slug>` has commits past `<restart7>` other than a merge of the base branch (or uncommitted changes), the pause did not finish: redo Pause steps 2–5 (the WIP branch already exists if step 2 ran; do not overwrite it) before going on.
 
 1. **Find and confirm the prerequisite.** Identify its folder: in a milestone, the `brief.md` tagged with the prerequisite's line; otherwise ask the operator to confirm which folder matches the pause line's title. It must be merged on the pause line's base branch with `**Status**: Done`; if not, tell the operator and stop.
 2. **Merge, never rebase.** Unless that base branch is already merged, `git merge <base branch>` into `ws/<slug>`; rebasing breaks the ledger's recorded commits. Resolve conflicts, then run the `slices.md` **Final verification** commands; if they fail, stop and ask the operator.
