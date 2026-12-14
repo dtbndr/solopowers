@@ -11,7 +11,7 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that on the whole ask, after exploring context, then re-check once before the workstream folder is written (below):
 
-1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
+1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). If it matches a line of an Active milestone, treat it as Starting that line (below), not Adding. Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
 2. **Size:** otherwise check the signals below.
 
 It needs a milestone when any of these holds:
@@ -72,5 +72,5 @@ Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<
 The milestone file is a container: it groups and orders workstreams and holds their shared Decisions. It tracks no progress. Each workstream's own `brief.md` `**Status**` is its progress; its `**Milestone**: M<n>` line ties it to the container.
 
 - **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is its number in the Workstreams list. If an earlier line has no `brief.md` with that tag and `**Status**: Done` on the base branch, tell the operator before going on: it should be merged first, unless they dropped it.
-- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Insert a new line where it belongs in the merge order; renumber only lines that have no `brief.md` yet (and their `(k)` Decision prefixes), never lines already started or milestones. A dropped line stays, marked `(dropped)`. Then continue `solopowers:workstream-brainstorming` for the workstream at hand.
+- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Insert a new line where it belongs in the merge order; renumber only lines that have no `brief.md` yet (and their `(k)` Decision prefixes), never lines already started or milestones. A dropped line stays, marked `(dropped)`. Then follow Starting one for the workstream at hand (including the earlier-lines check) and continue `solopowers:workstream-brainstorming`.
 - **Closing:** when the operator says the milestone is finished, set `**Status**: Done` and commit.
