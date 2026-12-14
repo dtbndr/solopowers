@@ -167,4 +167,4 @@ Once the folder has passed internal review and then external review (if opted in
 
 > "Workstream folder written and committed to `docs/workstreams/YYYY-MM-DD-<topic>/`. Please review `brief.md` (the only file that needs your approval) and let me know if you want any changes before we transition to `workstream-driven-development`."
 
-Wait for approval of `brief.md`. Once approved, set its `**Status**` to `Approved` and commit that path; with a `**Milestone**: M<n>` line, mark that milestone line `in progress` with a folder link in the same commit. Then invoke `solopowers:workstream-driven-development`, handing over the workstream folder path; execution uses `<folder>/slices.md`, reads `<folder>/brief.md` for the acceptance boundary and final smoke checks, and writes `<folder>/log.md`.
+Wait for approval of `brief.md`. Once approved, set its `**Status**` to `Approved` and commit that path, then invoke `solopowers:workstream-driven-development`, handing over the workstream folder path; execution uses `<folder>/slices.md`, reads `<folder>/brief.md` for the acceptance boundary and final smoke checks, and writes `<folder>/log.md`.

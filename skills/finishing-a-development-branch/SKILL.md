@@ -162,8 +162,6 @@ Then: Cleanup worktree (Step 6), then force-delete branch:
 git branch -D <feature-branch>
 ```
 
-If the discarded workstream's `brief.md` had a `**Milestone**: M<n>` line, follow `solopowers:planning-milestones` "Abandoning one" on the base branch.
-
 ### Step 6: Cleanup Workspace
 
 **Only runs for Option 1 (Merge Locally) and confirmed discard.** Options 2 and 3 always preserve the worktree.

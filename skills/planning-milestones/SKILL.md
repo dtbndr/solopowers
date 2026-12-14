@@ -1,6 +1,6 @@
 ---
 name: planning-milestones
-description: "Use when a requested change may be too big for one workstream folder: several parts that each have their own acceptance boundary, parts that must be merged before the next can be designed, or a slice list too long for one final review and one end smoke. Also use when adding a workstream to, or updating, a milestone in docs/milestones/."
+description: "Use when a requested change may be too big for one workstream folder: several parts that each have their own acceptance boundary, parts that must be merged before the next can be designed, or a slice list too long for one final review and one end smoke. Also use when adding a workstream to, or changing, a milestone in docs/milestones/."
 ---
 
 # Planning Milestones
@@ -11,7 +11,7 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that first, on the whole ask, after exploring context:
 
-1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
+1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
 2. **Size:** otherwise check the signals below.
 
 It needs a milestone when any of these holds:
@@ -30,7 +30,7 @@ These do NOT make it a milestone: many files or tests touched by one contract; o
 
 When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason, naming the signal; the operator decides.
 
-Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (see Changing the split below), never a new milestone.
+Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (below), never a new milestone.
 
 If the check flips to a milestone after a workstream folder was already committed, remove that folder (`git rm -r`) in the milestone's first commit; its useful content goes into the milestone file or into the first workstream's later brief.
 
@@ -62,17 +62,14 @@ If the check flips to a milestone after a workstream folder was already committe
 - Out: <what it explicitly does not>
 
 ## Workstreams
-1. <title> — <what it delivers> — planned
-2. <title> — <what it delivers> — planned
-
-## Next start
-<the next workstream to brainstorm and anything it must read first>
+1. <title> — <what it delivers>
+2. <title> — <what it delivers>
 ```
 
 ## Workstreams in a Milestone
 
-- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Put `**Milestone**: M<n>` under `**Status**` in `brief.md`. When `brief.md` is approved, change the milestone line's status to `in progress` and link the workstream folder, in the same commit.
-- **Finishing one** (`workstream-driven-development`, Finish and Cleanup): mark its line `done (<h7>)`, update Next start, and set the milestone `**Status**: Done` once every line is `done` or `dropped`.
-- **Adding one:** when a new ask serves an Active milestone's Outcome, recommend appending it to that milestone instead of opening a new one; the operator decides. Append the line, update Next start, commit, then continue `solopowers:workstream-brainstorming` for it as a milestone workstream.
-- **Changing the split:** the operator decides; edit the Workstreams list, update Next start, and commit. Never renumber an existing milestone. Then continue `solopowers:workstream-brainstorming` for the re-scoped current workstream.
-- **Abandoning one:** when its branch is discarded or the operator drops it, set its line back to `planned` (without the folder link) or mark it `dropped` (the operator decides) on the base branch, `git rm -r` its workstream folder there, update Next start, set the milestone `**Status**: Done` if every line is now `done` or `dropped`, and commit.
+The milestone file is a container: it groups and orders workstreams and holds their shared Decisions. It tracks no progress. Each workstream's own `brief.md` `**Status**` is its progress; its `**Milestone**: M<n>` line ties it to the container.
+
+- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. If an earlier workstream of the milestone has no `brief.md` with `**Status**: Done` on the base branch yet, tell the operator before going on: it should be merged first.
+- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Never renumber an existing milestone. Then continue `solopowers:workstream-brainstorming` for the workstream at hand.
+- **Closing:** when the operator says the milestone is finished, set `**Status**: Done` and commit.
