@@ -30,13 +30,13 @@ These do NOT make it a milestone: many files or tests touched by one contract; o
 
 When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason naming the signal, and show the provisional workstreams (title, what each delivers, the boundary to the next); the operator decides. If they keep one workstream, continue brainstorming where it left off; opt-ins already answered are not asked again.
 
-**Re-check before the writer:** once the approach is settled (and before the playback, when on), sketch the slice breakdown you would hand the writer and check the signals again against it. No signal: go on, with no extra turn. A signal: stop and show the provisional workstreams with the recommendation (with playback on, this comes before the playback). On a milestone, that list is the starting Split. There are no further re-checks: no folder exists yet at this point, and if one later turns out too big, the operator invokes this skill and decides what happens to it.
+**Re-check before the writer:** once the approach is settled (and before the playback, when on), sketch the slice breakdown you would hand the writer and check the signals again against it. Raise only a signal that is new since the first check: one the operator already kept as one workstream is settled. No new signal: go on, with no extra turn. A signal: stop and show the provisional workstreams with the recommendation (with playback on, this comes before the playback). On a milestone, that list is the starting Split. There are no further re-checks: no folder exists yet at this point, and if one later turns out too big, the operator invokes this skill and decides what happens to it.
 
 Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (below), never a new milestone.
 
 ## Writing the Milestone
 
-1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line: what it delivers.
+1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line: what it delivers. Carry over what the brainstorming session already settled (decisions, constraints, rejected options), since each workstream starts in a fresh session: shared ones go in Decisions as they are, and one that concerns a single workstream goes in Decisions prefixed with its number (e.g. `(2) …`), so that workstream's writer copies it into `slices.md`. Opt-ins are asked again per workstream.
 2. **File:** write it yourself (no writer or reviewer subagent) at `docs/milestones/M<n>-<topic>.md`, where `<n>` is one more than the highest existing `M<n>` (M1 if none) and `<topic>` is kebab-case. Use the template below; keep it to one screen, about 40 lines, no tables.
 3. **Approve:** commit it with `**Status**: Proposed` (explicit path), then ask the operator to review the file. Their approval is the milestone's only gate. Apply requested changes and ask again; on approval set `**Status**: Active` and commit. If the operator rejects it, `git rm` the file and commit.
 4. **Hand off:** give the operator a kickoff prompt for the first workstream in a fenced block, to start in a fresh session:
@@ -56,6 +56,7 @@ Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<
 
 ## Decisions
 - <decision shared by the workstreams> — <why>
+- (<k>) <decision for workstream k only> — <why>
 
 ## Scope
 - In: <what the milestone covers>
