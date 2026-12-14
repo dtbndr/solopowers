@@ -78,7 +78,7 @@ For the full markdown schema, section requirements, and examples, read [referenc
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits (look before asking); for a milestone workstream, follow Starting one in `solopowers:planning-milestones`. Then run the milestone check (Sizing); if it stays one workstream, ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
+1. **Explore project context** — check files, docs, recent commits (look before asking); for a milestone workstream, follow Starting One in `solopowers:planning-milestones`. Then run the milestone check (Sizing); if it stays one workstream, ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
 2. **Clarifying questions** — one question per turn, open questions first. May be empty: when the why is known and nothing that changes the build is open, go straight to step 3. (Skipped with step 3 when nothing is open and there is one sensible way.)
 3. **Propose 2–3 approaches** — with trade-offs and your recommendation.
 4. **Re-check size, then playback** — always re-check size (Sizing). Playback (~200 words) only if opted in; concise playback with opt-out before drafting. Otherwise go straight to step 5.

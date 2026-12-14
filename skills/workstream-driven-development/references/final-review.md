@@ -10,9 +10,9 @@ The final whole-workstream review inspects the entire branch diff across all com
    ```bash
    bash scripts/review-package "$MERGE_BASE" "$HEAD" "$WORKSPACE_SLUG" "$WORKSTREAM_FILE"
    ```
-   where `WORKSTREAM_FILE` is always `<folder>/slices.md` and `WORKSPACE_SLUG` is the folder name without its leading `YYYY-MM-DD-`; `MERGE_BASE` is the commit the workstream branch started from (e.g. `git merge-base main HEAD`; after a prerequisite merge, always the current merge-base, see [prerequisite-pause.md](prerequisite-pause.md)).
+   where `WORKSTREAM_FILE` is always `<folder>/slices.md` and `WORKSPACE_SLUG` is the folder name without its leading `YYYY-MM-DD-`; `MERGE_BASE` is the commit the workstream branch started from (e.g. `git merge-base main HEAD`).
 3. Dispatch the final review using `solopowers:dispatching-code-review` ([code-reviewer.md](../../dispatching-code-review/code-reviewer.md)) on the strongest tier. Supply `[PLAN_OR_REQUIREMENTS]` as `brief.md`'s happy path and acceptance boundary plus `<folder>/slices.md`. Fill `[SEVERITY_DEFINITIONS]` as in [reviewer-prompts.md](reviewer-prompts.md). Include the printed review package path in the dispatch so the final reviewer reads one unified file instead of re-deriving the diff with git commands.
-4. Point the reviewer at the progress ledger's `Ruling (user)` lines (except a slice's lines written before a `Paused for prerequisite` or `Deferred prerequisite —` line that names that slice) and at `<workspace>/p2p3.md` as carry-forward input, so it can see which decisions were made and which P2/P3 findings were logged. Final-review P2/P3 findings are logged to `p2p3.md` as `Final: P2: <one-liner>` / `Final: P3: <one-liner>`. Tell the operator the P2/P3 count; they are not fixed unless the operator asks. Also point the reviewer at `<workspace>/red-gaps.md` (RED gaps the controller logged under rung 3 of [cannot-verify.md](cannot-verify.md)): review those slices' code and tests on their merits, but do not raise a P0/P1 for the missing RED alone.
+4. Point the reviewer at the progress ledger's `Ruling (user)` lines and at `<workspace>/p2p3.md` as carry-forward input, so it can see which decisions were made and which P2/P3 findings were logged. Final-review P2/P3 findings are logged to `p2p3.md` as `Final: P2: <one-liner>` / `Final: P3: <one-liner>`. Tell the operator the P2/P3 count; they are not fixed unless the operator asks. Also point the reviewer at `<workspace>/red-gaps.md` (RED gaps the controller logged under rung 3 of [cannot-verify.md](cannot-verify.md)): review those slices' code and tests on their merits, but do not raise a P0/P1 for the missing RED alone.
 
 ## Handling Final Review Findings ("No Second Fix Wave")
 
@@ -37,8 +37,4 @@ If the final whole-workstream review returns P0/P1 findings (P2/P3 are logged to
    rm -rf ".solopowers/wsd/<resolved-workspace>/"
    ```
    (The git history is the permanent record now; leave sibling workspace directories untouched).
-4. Run [Reconcile deferred prerequisites](#reconcile-deferred-prerequisites), then use `solopowers:finishing-a-development-branch` (called once, in both isolation modes) to guide the user through local merging, pushing, opening a PR, or branch cleanup.
-
-### Reconcile deferred prerequisites
-
-Run this from both Finish and the Finished check on resume, including when the workstream was already merged. Read `Deferred prerequisite:` lines from the committed `<folder>/log.md` and report them to the operator. If the committed brief belongs to a milestone, check the milestone on the workstream's base branch. Add any missing prerequisite lines below this workstream's line and commit only the milestone file on the base branch. Reuse lines already present, including when resuming after the milestone commit. In branch mode, switch to the base and back only with a clean tree. In worktree mode, use the checkout of the base branch. If the base cannot be established or the milestone change cannot be safely committed, stop and tell the operator what remains. This step uses the committed folder and does not need the workstream workspace.
+4. Use `solopowers:finishing-a-development-branch` (called once, in both isolation modes) to guide the user through local merging, pushing, opening a PR, or branch cleanup.
