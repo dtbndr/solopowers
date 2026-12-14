@@ -37,7 +37,7 @@ Assess the blocker systematically:
 2. **Insufficient reasoning capacity:** Re-dispatch on the strongest tier.
 3. **Oversized slice:** If the slice is too large or complex for a single turn, split it in `slices.md` with user consent.
 4. **Workstream defect:** If `brief.md` or `slices.md` itself contains an incorrect requirement or contradiction, escalate to the user.
-5. **Missing prerequisite:** If the slice needs another change merged first, with its own acceptance boundary, tell the operator and recommend pausing or deferring ([prerequisite-pause.md](prerequisite-pause.md)).
+5. **Missing prerequisite:** If the slice needs another change merged first, with its own acceptance boundary, tell the operator and recommend pausing or deferring ([prerequisite-pause.md](prerequisite-pause.md)). On defer, the blocked slice is removed or re-scoped in `slices.md` with the operator's consent, as in item 3.
 
 **Partial work left in the tree.** A stalled or blocked worker may leave uncommitted implementation. Do not tell a takeover worker to "preserve and extend" it: that skips RED. Tell it to set the implementation aside (base plus a compiling stub for new modules), write or restore the tests, save RED, then restore the implementation and verify GREEN (`red-evidence.md`, "Taking over uncommitted implementation"). If the behavior cannot be isolated, the worker reports it and the unrecoverable-RED ladder in [cannot-verify.md](cannot-verify.md) applies.
 

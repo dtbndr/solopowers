@@ -34,7 +34,7 @@ Per-slice entries in `progress.md` distinguish **state lines** (which define whe
 | `Slice <ID>: ⚠️ resolved — <item> — <evidence>` (`Final:` in place of `Slice <ID>:` during final review) | Annotation: written when the controller resolves a `⚠️ Cannot verify` item. |
 | `Slice <ID>: complete (commits <base7>..<head7>, review clean[, <K> user rulings])` | Normal path: write only after a CLEAN review for the reviewed tip, credible Test Evidence for it, and all ⚠️ resolved. Cap path: named P0/P1 findings have user rulings that let the slice stand, with credible evidence and all ⚠️ resolved; CLEAN is not required. |
 | `Slice <ID>: paused for prerequisite — <title> (work saved at <wip branch>; reset to <restart7>)` | Written when the operator pauses the workstream for a prerequisite ([prerequisite-pause.md](prerequisite-pause.md)). |
-| `Re-planned after prerequisite (at <h7>)` | Written after the remaining slices are re-planned on resume; state lines written before it are ignored for slices that are not `complete` (lines after it route normally), and the first slice after it has `BASE` = `<h7>`. |
+| `Re-planned after prerequisite (at <h7>)` | Written after the remaining slices are re-planned on resume; state lines and annotations written before it are ignored for slices that are not `complete` (lines after it route normally), and the first slice after it has `BASE` = `<h7>`. |
 
 ## Resume Dispatch Table
 
