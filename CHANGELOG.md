@@ -10,7 +10,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
-- `workstream-brainstorming` runs the one-workstream-or-milestone check before slicing (and again if later answers reveal a signal) and exits to `planning-milestones` on a milestone. For a milestone workstream it reads the milestone file first, passes `M<n>, workstream <k>` and the milestone file to the document-writer (new Milestone slot; the writer copies the applicable Decisions into `slices.md`), and the internal reviewer checks the folder against the milestone. The `brief.md` template gains an optional `**Milestone**: M<n>, workstream <k>` line. The external-review helper list moves to `references/external-review.md`, which SKILL.md now says to read before running it.
+- `workstream-brainstorming` runs the one-workstream-or-milestone check twice, after exploring context and once more on the sketched slice breakdown before the writer (showing provisional workstreams when a signal holds), and exits to `planning-milestones` on a milestone. For a milestone workstream it reads the milestone file first, passes `M<n>, workstream <k>` and the milestone file to the document-writer (new Milestone slot; the writer copies the applicable Decisions into `slices.md`), and the internal reviewer checks the folder against the milestone. The `brief.md` template gains an optional `**Milestone**: M<n>, workstream <k>` line. The external-review helper list moves to `references/external-review.md`, which SKILL.md now says to read before running it.
 
 ### Fixed
 

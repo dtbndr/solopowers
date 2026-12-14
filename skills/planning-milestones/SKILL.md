@@ -9,7 +9,7 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 ## One Workstream or a Milestone
 
-Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that first, on the whole ask, after exploring context:
+Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that on the whole ask, after exploring context, then re-check once before the workstream folder is written (below):
 
 1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
 2. **Size:** otherwise check the signals below.
@@ -28,11 +28,11 @@ These do NOT make it a milestone: many files or tests touched by one contract; o
 | "The parts share the registry/keys/tests" | Shared files set the order of the workstreams, not their number. |
 | "One branch keeps everything consistent" | Each workstream merges green before the next starts; that is the consistency. |
 
-When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason, naming the signal; the operator decides.
+When none of the signals holds, it is one workstream: continue `solopowers:workstream-brainstorming`. When one holds, recommend a milestone with a one-line reason naming the signal, and show the provisional workstreams (title, what each delivers, the boundary to the next); the operator decides. If they keep one workstream, continue brainstorming where it left off; opt-ins already answered are not asked again.
+
+**Re-check before the writer:** once the approach is settled (and before the playback, when on), sketch the slice breakdown you would hand the writer and check the signals again against it. No signal: go on, with no extra turn. A signal: stop and show the provisional workstreams with the recommendation (with playback on, this comes before the playback). On a milestone, that list is the starting Split. There are no further re-checks: no folder exists yet at this point, and if one later turns out too big, the operator invokes this skill and decides what happens to it.
 
 Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (below), never a new milestone.
-
-If the check flips to a milestone after a workstream folder was already committed, remove that folder (`git rm -r`) in the commit that sets the milestone Active; its useful content goes into the milestone file or a later brief. If the operator rejects the milestone, keep the folder and return to `solopowers:workstream-brainstorming`.
 
 ## Writing the Milestone
 

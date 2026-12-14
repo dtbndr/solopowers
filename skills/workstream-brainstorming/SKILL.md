@@ -58,7 +58,7 @@ End it with its single approval question, which doubles as the opt-out: *"Shall 
 
 ## Sizing the Work and Slices
 
-- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Before slicing, run the check in `solopowers:planning-milestones` (One Workstream or a Milestone: active milestones, then size signals), and rerun it if later answers or approaches reveal a signal. When it routes to a milestone, brainstorming ends: follow that skill.
+- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Run the check in `solopowers:planning-milestones` (One Workstream or a Milestone) twice: after exploring context, and again once the approach is settled, on the slice breakdown you would hand the writer. When it routes to a milestone, brainstorming ends: follow that skill.
 - **Decompose into sequential slices:** Break the work into sequential slices (e.g., Slice A, Slice A1, Slice A2). Slice IDs use `[A-Z][0-9]*`; IDs do not establish ordering. Each slice can be independently developed, compiled, and tested.
 - **Slice sizing principles:** Size each slice to fit the implementer's available context and the behavior's complexity, dependencies, and verification burden—not a file-count proxy. Keep each slice cohesive and independently verifiable. Split when its objective, dependencies, or verification cannot be handled clearly in one worker context, or when it bundles several independent contracts that each need their own failing test and review (a single contract with many steps or tests stays one slice). Specify relevant evidence: meaningful RED for intentional behavior changes (a relevant existing failing test can qualify); relevant before/after evidence for pure refactors, plus targeted characterization coverage before editing whenever existing checks do not exercise a material affected contract. If a slice requires extensive explanation to be unambiguous, split it.
 - **No implementation code in the document:** Key file paths, interfaces, column names, schema definitions, test targets, and exact verification commands belong in the slices, but raw code generation is offloaded entirely to the slice implementer.
@@ -97,6 +97,7 @@ digraph workstream_brainstorming {
     "Propose 2-3 approaches\n(with recommendation)" [shape=box];
     "Opt-in question\n(playback, external review)" [shape=box];
     "One workstream?" [shape=diamond];
+    "Still one workstream?" [shape=diamond];
     "Invoke planning-milestones" [shape=doublecircle];
     "Playback opted in?" [shape=diamond];
     "Design playback (~200 words)\n(with opt-out)" [shape=box];
@@ -115,11 +116,12 @@ digraph workstream_brainstorming {
     "One workstream?" -> "Opt-in question\n(playback, external review)" [label="yes"];
     "One workstream?" -> "Invoke planning-milestones" [label="milestone"];
     "Opt-in question\n(playback, external review)" -> "Clarifying questions\n(one per turn)";
-    "Opt-in question\n(playback, external review)" -> "Playback opted in?" [label="nothing open, one way"];
+    "Opt-in question\n(playback, external review)" -> "Still one workstream?" [label="nothing open, one way"];
     "Opt-in question\n(playback, external review)" -> "Propose 2-3 approaches\n(with recommendation)" [label="nothing to ask, several approaches"];
     "Clarifying questions\n(one per turn)" -> "Propose 2-3 approaches\n(with recommendation)";
-    "Propose 2-3 approaches\n(with recommendation)" -> "Playback opted in?";
-    "Propose 2-3 approaches\n(with recommendation)" -> "One workstream?" [label="signal"];
+    "Propose 2-3 approaches\n(with recommendation)" -> "Still one workstream?";
+    "Still one workstream?" -> "Playback opted in?" [label="yes"];
+    "Still one workstream?" -> "Invoke planning-milestones" [label="milestone"];
     "Playback opted in?" -> "Design playback (~200 words)\n(with opt-out)" [label="yes"];
     "Playback opted in?" -> "Dispatch document-writer\n(references/workstream-folder-template.md)" [label="no (default)"];
     "Design playback (~200 words)\n(with opt-out)" -> "User approves approach?";
