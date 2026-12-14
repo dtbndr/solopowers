@@ -32,7 +32,7 @@ When none of the signals holds, it is one workstream: continue `solopowers:works
 
 Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<n>` line), a signal means changing that milestone's split (below), never a new milestone.
 
-If the check flips to a milestone after a workstream folder was already committed, remove that folder (`git rm -r`) in the milestone's first commit; its useful content goes into the milestone file or into the first workstream's later brief.
+If the check flips to a milestone after a workstream folder was already committed, remove that folder (`git rm -r`) in the commit that sets the milestone Active; its useful content goes into the milestone file or a later brief. If the operator rejects the milestone, keep the folder and return to `solopowers:workstream-brainstorming`.
 
 ## Writing the Milestone
 
@@ -70,6 +70,6 @@ If the check flips to a milestone after a workstream folder was already committe
 
 The milestone file is a container: it groups and orders workstreams and holds their shared Decisions. It tracks no progress. Each workstream's own `brief.md` `**Status**` is its progress; its `**Milestone**: M<n>` line ties it to the container.
 
-- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. If an earlier workstream of the milestone has no `brief.md` with `**Status**: Done` on the base branch yet, tell the operator before going on: it should be merged first.
-- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Never renumber an existing milestone. Then continue `solopowers:workstream-brainstorming` for the workstream at hand.
+- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is its number in the Workstreams list. If an earlier line has no `brief.md` with that tag and `**Status**: Done` on the base branch, tell the operator before going on: it should be merged first, unless they dropped it.
+- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Append new lines at the end and never renumber existing lines or milestones; a dropped line stays, marked `(dropped)`. Then continue `solopowers:workstream-brainstorming` for the workstream at hand.
 - **Closing:** when the operator says the milestone is finished, set `**Status**: Done` and commit.

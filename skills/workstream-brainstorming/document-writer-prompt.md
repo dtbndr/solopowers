@@ -12,6 +12,7 @@ Dispatch a document-writer subagent (standard tier if selectable) with this prom
 
     **Output Folder Path:** Write the three files directly into the designated folder `docs/workstreams/YYYY-MM-DD-[topic]/`: `brief.md`, `slices.md`, `log.md`.
     **Opt-ins:** playback=<on|off>, external review=<on|off> (if not given, write playback=off, external review=off)
+    **Milestone:** [`M<n>, workstream <k>` and the milestone file path, or `none`]. If given, write `**Milestone**: M<n>, workstream <k>` under `**Status**` in `brief.md`, read the milestone file, and copy each of its Decisions that applies to this workstream into `slices.md` Assumptions and design decisions.
     **Context and Brainstorming Summary:** [BRAINSTORMING_SUMMARY_AND_SLICES] (includes the list of decisions and assumptions settled in the session; every listed item must get an entry in `slices.md` Assumptions and design decisions or appear in `brief.md`)
 
     ## Invariant Constraints
@@ -22,7 +23,7 @@ Dispatch a document-writer subagent (standard tier if selectable) with this prom
     4. **Commit the Files:** Once the files are written or revised, commit the folder to the repository.
     5. **Decision Record:** Every consequential choice (one affecting rework, safety/correctness, data/package boundaries, public or inter-slice contracts, or later-slice dependencies) must appear as a one-line bullet in `brief.md` AND have fuller detail in the `slices.md` preamble. Keep incidental local choices under Implementation discretion. State `None` when no Unresolved design blockers remain; any unresolved design blocker other than `None` MUST also appear in `brief.md` Open questions so the operator sees it.
     6. **Brief Discipline (hard limits):** `brief.md` is the only file the operator reads and approves. It MUST be about 40 lines or fewer, contain NO tables anywhere, and write every key decision as ONE bullet of the form `decision — why`. Do not restate slices or the agent preamble in it. If it grows past one screen, move detail to `slices.md`.
-    7. **Section Ownership:** Put only the following in `brief.md`: title/date/status; Why (2-4 lines); Happy path and acceptance boundary (testable bullets); Key decisions; Open questions; Final smoke checks (only P0/P1 checks that agents cannot perform or are not authorized to perform; write `none` if empty); Pointers linking `slices.md` and `log.md`. Everything else goes in `slices.md`.
+    7. **Section Ownership:** Put only the following in `brief.md`: title/date/status (plus the Milestone line, if given); Why (2-4 lines); Happy path and acceptance boundary (testable bullets); Key decisions; Open questions; Final smoke checks (only P0/P1 checks that agents cannot perform or are not authorized to perform; write `none` if empty); Pointers linking `slices.md` and `log.md`. Everything else goes in `slices.md`.
     8. **log.md:** Create it with the header `# <Topic> Workstream Log` and one line `Opt-ins: playback=<on|off>, external review=<on|off>` (the values from Opt-ins above), nothing else. The execution skill appends its content after it (`Isolation: ...` first).
 
     ## Required Structure & Schema
@@ -36,6 +37,7 @@ Dispatch a document-writer subagent (standard tier if selectable) with this prom
 
     **Date**: YYYY-MM-DD
     **Status**: Planned
+    **Milestone**: M<n>, workstream <k>   (only if a milestone was given; omit otherwise)
 
     ## Why
     2-4 lines: the problem and what the operator gets.
