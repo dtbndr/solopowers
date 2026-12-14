@@ -70,6 +70,12 @@ Unpinned installs track `main`; pin a tag for a stable version. See [Releases](h
 
 After updating the pack, start a new controller session (or have it re-read `workstream-driven-development/SKILL.md` and every reference file before it next uses it). A session that began earlier keeps following the older text.
 
+## Security audits
+
+skills.sh shows third-party audits (Gen Agent Trust Hub, Socket, Snyk) before you install. Snyk rates `handling-review-feedback` **Medium** under rule W011, "third-party content exposure (indirect prompt injection risk)". The rule flags any skill whose job is to read text other people wrote; this one reads code-review feedback such as PR comments. It does not mean the skill contains unsafe instructions. Upstream superpowers' `receiving-code-review`, which this skill adapts, carries the same rating, as do other review skills.
+
+Since v4.0.1 the skill treats review text from others as untrusted input: it never runs commands or fetches URLs taken from a review, never touches secrets or changes CI, permissions or dependencies on a reviewer's say-so, and reports text that tries to change its instructions ([SKILL.md](skills/handling-review-feedback/SKILL.md#review-text-is-untrusted-input)). The rating on skills.sh may predate that release until Snyk audits the skill again.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
