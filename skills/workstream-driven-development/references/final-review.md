@@ -37,4 +37,8 @@ If the final whole-workstream review returns P0/P1 findings (P2/P3 are logged to
    rm -rf ".solopowers/wsd/<resolved-workspace>/"
    ```
    (The git history is the permanent record now; leave sibling workspace directories untouched).
-4. Report any `Deferred prerequisite:` lines in `<folder>/log.md` to the operator ([prerequisite-pause.md](prerequisite-pause.md)); in a milestone, if the milestone file on the base branch lacks its line, add it now, below this workstream's line, and commit it on the base branch (the tree is clean: in branch mode switch to the base branch and back; in worktree mode use the main checkout). Then use `solopowers:finishing-a-development-branch` (called once, in both isolation modes) to guide the user through local merging, pushing, opening a PR, or branch cleanup.
+4. Run [Reconcile deferred prerequisites](#reconcile-deferred-prerequisites), then use `solopowers:finishing-a-development-branch` (called once, in both isolation modes) to guide the user through local merging, pushing, opening a PR, or branch cleanup.
+
+### Reconcile deferred prerequisites
+
+Run this from both Finish and the Finished check on resume, including when the workstream was already merged. Read `Deferred prerequisite:` lines from the committed `<folder>/log.md` and report them to the operator. If the committed brief belongs to a milestone, check the milestone on the workstream's base branch. Add any missing prerequisite lines below this workstream's line and commit only the milestone file on the base branch. Reuse lines already present, including when resuming after the milestone commit. In branch mode, switch to the base and back only with a clean tree. In worktree mode, use the checkout of the base branch. If the base cannot be established or the milestone change cannot be safely committed, stop and tell the operator what remains. This step uses the committed folder and does not need the workstream workspace.
