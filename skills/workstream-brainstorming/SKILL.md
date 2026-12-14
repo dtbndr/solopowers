@@ -119,6 +119,7 @@ digraph workstream_brainstorming {
     "Opt-in question\n(playback, external review)" -> "Propose 2-3 approaches\n(with recommendation)" [label="nothing to ask, several approaches"];
     "Clarifying questions\n(one per turn)" -> "Propose 2-3 approaches\n(with recommendation)";
     "Propose 2-3 approaches\n(with recommendation)" -> "Playback opted in?";
+    "Propose 2-3 approaches\n(with recommendation)" -> "One workstream?" [label="signal"];
     "Playback opted in?" -> "Design playback (~200 words)\n(with opt-out)" [label="yes"];
     "Playback opted in?" -> "Dispatch document-writer\n(references/workstream-folder-template.md)" [label="no (default)"];
     "Design playback (~200 words)\n(with opt-out)" -> "User approves approach?";
