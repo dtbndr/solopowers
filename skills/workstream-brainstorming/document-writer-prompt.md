@@ -12,7 +12,7 @@ Dispatch a document-writer subagent (standard tier if selectable) with this prom
 
     **Output Folder Path:** Write the three files directly into the designated folder `docs/workstreams/YYYY-MM-DD-[topic]/`: `brief.md`, `slices.md`, `log.md`.
     **Opt-ins:** playback=<on|off>, external review=<on|off> (if not given, write playback=off, external review=off)
-    **Milestone:** [`M<n>, workstream <k>` and the milestone file path, or `none`]. If given, write `**Milestone**: M<n>, workstream <k>` under `**Status**` in `brief.md`, read the milestone file, and copy each of its Decisions that applies to this workstream into `slices.md` Assumptions and design decisions. Inherited Decisions are exempt from rule 5's `brief.md` bullet: cite the milestone file in `brief.md` Pointers instead.
+    **Milestone:** [`M<n>, workstream <k>` and the milestone file path, or `none`]. If given, write `**Milestone**: M<n>, workstream <k>` under `**Status**` in `brief.md`, read the milestone file, and copy each of its Decisions that applies to this workstream (unprefixed ones apply to every workstream; one prefixed `(k)` only to workstream k) into `slices.md` Assumptions and design decisions. Inherited Decisions are exempt from rule 5's `brief.md` bullet: cite the milestone file in `brief.md` Pointers instead.
     **Context and Brainstorming Summary:** [BRAINSTORMING_SUMMARY_AND_SLICES] (includes the list of decisions and assumptions settled in the session; every listed item must get an entry in `slices.md` Assumptions and design decisions or appear in `brief.md`)
 
     ## Invariant Constraints
