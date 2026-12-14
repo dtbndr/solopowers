@@ -1,6 +1,6 @@
 ---
 name: planning-milestones
-description: "Use when a requested change may be too big for one workstream folder: several parts that each have their own acceptance boundary, parts that must be merged before the next can be designed, or a slice list too long for one final review and one end smoke. Also use when adding a workstream to, or changing, a milestone in docs/milestones/."
+description: "Use when a requested change may be too big for one workstream folder: several parts that each have their own acceptance boundary, parts that must be merged before the next can be designed, or a slice list too long for one final review and one end smoke. Also use when adding a workstream to, or changing, a milestone in docs/milestones/, including when a workstream in progress finds a prerequisite that must merge first."
 ---
 
 # Planning Milestones
@@ -36,7 +36,7 @@ Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<
 
 ## Writing the Milestone
 
-1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line: what it delivers. Carry over what the brainstorming session already settled (decisions, constraints, rejected options), since each workstream starts in a fresh session: shared ones go in Decisions as they are, and one that concerns a single workstream goes in Decisions prefixed with its number (e.g. `(2) …`), so that workstream's writer copies it into `slices.md`. Opt-ins are asked again per workstream.
+1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line: what it delivers, with its number `(k)` as a fixed ID (numbered in order when the milestone is written). Carry over what the brainstorming session already settled (decisions, constraints, rejected options), since each workstream starts in a fresh session: shared ones go in Decisions as they are, and one that concerns a single workstream goes in Decisions prefixed with its number (e.g. `(2) …`), so that workstream's writer copies it into `slices.md`. Opt-ins are asked again per workstream.
 2. **File:** write it yourself (no writer or reviewer subagent) at `docs/milestones/M<n>-<topic>.md`, where `<n>` is one more than the highest existing `M<n>` (M1 if none) and `<topic>` is kebab-case. Use the template below; keep it to one screen, about 40 lines, no tables.
 3. **Approve:** commit it with `**Status**: Proposed` (explicit path), then ask the operator to review the file. Their approval is the milestone's only gate. Apply requested changes and ask again; on approval set `**Status**: Active` and commit. If the operator rejects it, `git rm` the file and commit, then ask whether to continue `solopowers:workstream-brainstorming` as one workstream where it left off.
 4. **Hand off:** give the operator a kickoff prompt for the first workstream in a fenced block, to start in a fresh session:
@@ -63,14 +63,19 @@ Inside a milestone workstream (its brief has, or will have, a `**Milestone**: M<
 - Out: <what it explicitly does not>
 
 ## Workstreams
-1. <title> — <what it delivers>
-2. <title> — <what it delivers>
+Listed in merge order; `(k)` is a fixed ID, never renumbered or reused.
+- (1) <title> — <what it delivers>
+- (2) <title> — <what it delivers>
 ```
 
 ## Workstreams in a Milestone
 
 The milestone file is a container: it groups and orders workstreams and holds their shared Decisions. It tracks no progress. Each workstream's own `brief.md` `**Status**` is its progress; its `**Milestone**: M<n>` line ties it to the container.
 
-- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is its number in the Workstreams list. If an earlier line has no `brief.md` with that tag and `**Status**: Done` on the base branch, tell the operator before going on: it should be merged first, unless they dropped it.
-- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. Insert a new line where it belongs in the merge order; renumber only lines that have no `brief.md` yet (and their `(k)` Decision prefixes), never lines already started or milestones. A dropped line stays, marked `(dropped)`. Then follow Starting one for the workstream at hand (including the earlier-lines check) and continue `solopowers:workstream-brainstorming`.
+- **Starting one** (`workstream-brainstorming`): read the milestone file first. Do not reopen its Decisions; scope the workstream to its line. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is its line's `(k)` ID. If a line above it in the list (not a lower number) has no `brief.md` with that line's tag and `**Status**: Done` on the base branch, tell the operator before going on: it should be merged first, unless they dropped it.
+- **Adding one or changing the split:** the operator decides; edit the Workstreams list and commit. A new line takes the next unused `(k)` (one more than the highest in the list, dropped lines included) and goes where it belongs in the merge order; list position is the order, so numbers may read out of sequence. Never renumber a line. A dropped line stays, marked `(dropped)`. Then follow Starting one for the workstream at hand (including the earlier-lines check) and continue `solopowers:workstream-brainstorming`.
+- **Prerequisite found mid-workstream:** when the workstream in progress turns out to need something merged first, recommend one of these; the operator decides:
+  - **Fold it in:** it fits this workstream's acceptance boundary and slice budget, so it becomes more slices here; the milestone does not change.
+  - **Pause and insert:** it is its own acceptance boundary. Add its line above the paused one and commit the milestone file on the base branch. Leave the paused branch and its `brief.md` as they are. Run the new line through `solopowers:workstream-brainstorming` and `solopowers:workstream-driven-development` from the base branch and merge it; then update the paused branch from the base branch and resume it with `solopowers:workstream-driven-development`.
+  - **Defer it:** this workstream can meet its acceptance without it, so the new line goes below it.
 - **Closing:** when the operator says the milestone is finished, set `**Status**: Done` and commit.

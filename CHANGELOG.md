@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- `planning-milestones`: when an ask is too big for one workstream (separate acceptance boundaries, merge-before-design order, or a slice list one final review and one end smoke cannot cover), group its sequential workstreams under one milestone, `docs/milestones/M<n>-<topic>.md`. The milestone is a container: it orders the workstreams and holds their shared Decisions and Scope, and tracks no progress (each workstream's `brief.md` Status does). The agent writes the one-screen file itself; the operator's approval is the only gate, then a kickoff prompt hands off to the first workstream. A new ask that serves an Active milestone is offered to it, and a Proposed one is resumed rather than duplicated.
+- `planning-milestones`: when an ask is too big for one workstream (separate acceptance boundaries, merge-before-design order, or a slice list one final review and one end smoke cannot cover), group its sequential workstreams under one milestone, `docs/milestones/M<n>-<topic>.md`. The milestone is a container: it orders the workstreams and holds their shared Decisions and Scope, and tracks no progress (each workstream's `brief.md` Status does). The agent writes the one-screen file itself; the operator's approval is the only gate, then a kickoff prompt hands off to the first workstream. A new ask that serves an Active milestone is offered to it, and a Proposed one is resumed rather than duplicated. Workstream lines carry fixed `(k)` IDs, never renumbered; list position is the merge order, so a prerequisite found mid-workstream can be folded in, inserted above the paused workstream, or deferred.
 
 ### Changed
 
