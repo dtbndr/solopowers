@@ -43,7 +43,7 @@ Once you understand what the user wants, and before drafting the workstream fold
 
 ## Opt-Ins: Playback and External Review (Both Off by Default)
 
-Right after context exploration, before any clarifying question, ask the opt-in question as its OWN turn (one question, no other question in that turn): does the operator want (a) a design playback and approval before drafting, and (b) external review of the drafted folder. State your recommendation (skip or opt in) and a one-line reason for each, based on the workstream's size and risk. The operator decides; if they don't care, both are off. Wording, recommendation heuristics, and the `log.md` record: [references/opt-ins.md](references/opt-ins.md).
+After context exploration and the milestone check, before any clarifying question, ask the opt-in question as its OWN turn (one question, no other question in that turn): does the operator want (a) a design playback and approval before drafting, and (b) external review of the drafted folder. State your recommendation (skip or opt in) and a one-line reason for each, based on the workstream's size and risk. The operator decides; if they don't care, both are off. Wording, recommendation heuristics, and the `log.md` record: [references/opt-ins.md](references/opt-ins.md).
 
 ## Design Playback (Opt-In, ~200 Words)
 
@@ -58,7 +58,7 @@ End it with its single approval question, which doubles as the opt-out: *"Shall 
 
 ## Sizing the Work and Slices
 
-- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Run the check in `solopowers:planning-milestones` (One Workstream or a Milestone) twice: after exploring context, and again once the approach is settled, on the slice breakdown you would hand the writer. When it routes to a milestone, brainstorming ends: follow that skill.
+- **One workstream or a milestone:** Slice sizing does not decide whether the ask is one workstream. Run the check in `solopowers:planning-milestones` twice: after exploring context, and once the approach is settled, on the slice breakdown you would hand the writer. On a milestone, follow that skill; it says when brainstorming resumes.
 - **Decompose into sequential slices:** Break the work into sequential slices (e.g., Slice A, Slice A1, Slice A2). Slice IDs use `[A-Z][0-9]*`; IDs do not establish ordering. Each slice can be independently developed, compiled, and tested.
 - **Slice sizing principles:** Size each slice to fit the implementer's available context and the behavior's complexity, dependencies, and verification burden—not a file-count proxy. Keep each slice cohesive and independently verifiable. Split when its objective, dependencies, or verification cannot be handled clearly in one worker context, or when it bundles several independent contracts that each need their own failing test and review (a single contract with many steps or tests stays one slice). Specify relevant evidence: meaningful RED for intentional behavior changes (a relevant existing failing test can qualify); relevant before/after evidence for pure refactors, plus targeted characterization coverage before editing whenever existing checks do not exercise a material affected contract. If a slice requires extensive explanation to be unambiguous, split it.
 - **No implementation code in the document:** Key file paths, interfaces, column names, schema definitions, test targets, and exact verification commands belong in the slices, but raw code generation is offloaded entirely to the slice implementer.
@@ -78,7 +78,7 @@ For the full markdown schema, section requirements, and examples, read [referenc
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits (look before asking); for a milestone workstream, read its milestone file first. Then run the milestone check (Sizing); if it stays one workstream, ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
+1. **Explore project context** — check files, docs, recent commits (look before asking); for a milestone workstream, follow Starting one in `solopowers:planning-milestones`. Then run the milestone check (Sizing); if it stays one workstream, ask the opt-in question (playback, external review) as its own turn, before any clarifying question.
 2. **Clarifying questions** — one question per turn, open questions first. May be empty: when the why is known and nothing that changes the build is open, go straight to step 3. (Skipped with step 3 when nothing is open and there is one sensible way.)
 3. **Propose 2–3 approaches** — with trade-offs and your recommendation.
 4. **Design playback (~200 words)** — only if opted in; concise playback with opt-out before drafting. Otherwise go straight to step 5.
@@ -141,7 +141,7 @@ digraph workstream_brainstorming {
 }
 ```
 
-**The terminal state is invoking solopowers:workstream-driven-development** (or `solopowers:planning-milestones` when the ask becomes a milestone). Do NOT invoke `writing-plans` or standard implementation skills.
+**The terminal state is invoking solopowers:workstream-driven-development** (or `solopowers:planning-milestones` on a new milestone). Do NOT invoke `writing-plans` or standard implementation skills.
 
 ## Subagent Dispatch
 
