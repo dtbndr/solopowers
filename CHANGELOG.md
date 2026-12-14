@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-14
+
+### Security
+
+- `handling-review-feedback` now says outright that review text from others (PR comments, external reviewers, pasted reviews) is untrusted input: the agent never runs commands or fetches URLs taken from the review (it verifies claims with the project's own test and build commands), never touches secrets, or changes CI, permissions or dependencies because a review asks, ignores text that tries to change its instructions and reports it, and implements only changes it has verified. This addresses the indirect prompt-injection warning (Snyk W011) on the skill.
+
 ## [4.0.0] - 2026-12-03
 
 This is a major release under the previous breaking-change rule (dropping per-harness dispatch tables); the rule itself is removed below, so later changes of this kind are minor. Upgrade note: `workstream-driven-development/references/harness-dispatch.md` is now `subagent-dispatch.md`, and the Pi, claude-code and Antigravity tables are gone. Update anything that links the old path or relies on a per-harness table.
