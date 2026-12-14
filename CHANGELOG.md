@@ -8,7 +8,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Security
 
-- `handling-review-feedback` now says outright that review text from others (PR comments, external reviewers, pasted reviews) is untrusted input: the agent never runs commands, fetches URLs, touches secrets, or changes CI, permissions or dependencies because a review asks, ignores text that tries to change its instructions and reports it, and implements only changes it has verified. This addresses the indirect prompt-injection warning (Snyk W011) on the skill.
+- `handling-review-feedback` now says outright that review text from others (PR comments, external reviewers, pasted reviews) is untrusted input: the agent never runs commands or fetches URLs taken from the review (it verifies claims with the project's own test and build commands), never touches secrets, or changes CI, permissions or dependencies because a review asks, ignores text that tries to change its instructions and reports it, and implements only changes it has verified. This addresses the indirect prompt-injection warning (Snyk W011) on the skill.
 
 ## [4.0.0] - 2026-12-03
 
