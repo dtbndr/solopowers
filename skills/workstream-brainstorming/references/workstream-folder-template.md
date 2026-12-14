@@ -63,6 +63,7 @@ Only `brief.md` needs operator approval. `slices.md` and `log.md` need none.
 ## Pointers
 - Slices (agents only): [slices.md](slices.md)
 - Log (agents only): [log.md](log.md)
+- Milestone: [M<n>-<topic>.md](../../milestones/M<n>-<topic>.md) (only when the workstream is part of a milestone)
 ```
 
 ## Canonical Template: `slices.md`

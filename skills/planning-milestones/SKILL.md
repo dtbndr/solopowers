@@ -11,7 +11,7 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that on the whole ask, after exploring context, then re-check once before the workstream folder is written (below):
 
-1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). If it matches a line of an Active milestone, treat it as Starting that line (below), not Adding. Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides.
+1. **Existing milestone:** skip this step when the ask is already a line of a milestone (kickoff prompt or `**Milestone**` line). If it matches a line of an Active milestone, treat it as Starting that line (below), not Adding. Otherwise, if a `docs/milestones/*.md` file with `**Status**: Active` has an Outcome the ask serves, recommend adding it there (Adding one or changing the split, below); if one with `**Status**: Proposed` covers the ask, resume its approval (Writing the Milestone, step 3) instead of writing another. The operator decides; if they decline, go on to step 2, and ask whether a declined Proposed milestone should be removed (`git rm`, as in Approve) so it is not offered again.
 2. **Size:** otherwise check the signals below.
 
 It needs a milestone when any of these holds:
