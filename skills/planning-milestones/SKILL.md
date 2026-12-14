@@ -11,7 +11,7 @@ A milestone groups two or more sequential workstreams that serve one outcome. It
 
 Slice sizing decides how to cut a workstream into slices. It does not decide whether the ask is one workstream. Check that on the whole ask, after exploring context, then re-check once before the workstream folder is written (below).
 
-Skip the check when the ask is already a milestone workstream (kickoff prompt or `**Milestone**` line). If a `docs/milestones/*.md` file with `**Status**: Active` covers the ask, tell the operator which milestone and line, and let them decide whether this is that line (Starting One, below), a line they add, or separate work.
+Skip the check when the ask is already a milestone workstream (kickoff prompt or `**Milestone**` line). If a committed `docs/milestones/*.md` file with `**Status**: Active` covers the ask with a line not marked `(dropped)`, tell the operator which milestone and line (and any `brief.md` already tagged with it, as in Starting One), and let them decide whether this is that line (Starting One, below), a line they add, or separate work.
 
 It needs a milestone when any of these holds:
 - **Separate acceptance boundaries:** two or more parts each have their own happy path and "done", and each could ship and be smoke-tested without the others (e.g. retire provider X; add provider Y; add provider Z).
@@ -31,13 +31,13 @@ When none of the signals holds, it is one workstream: continue `solopowers:works
 
 **Re-check before the writer:** once the approach is settled (and before the playback, when on), sketch the slice breakdown you would hand the writer and check the signals again against it. Raise only a signal that is new since the first check: one the operator already kept as one workstream is settled. No new signal: go on, with no extra turn. A signal: stop and show the provisional workstreams with the recommendation (with playback on, this comes before the playback). On a milestone, that list is the starting Split. There are no further re-checks.
 
-Inside a milestone workstream, a signal is the operator's call: tell them, and they decide whether to change the milestone's workstreams.
+Inside a milestone workstream, a signal never creates a new milestone: tell the operator, and they decide whether to change that milestone's workstreams.
 
 ## Writing the Milestone
 
 1. **Split:** order the workstreams so each one merges green before the next starts. Retire-then-build and contract-before-consumer usually set the order. Each workstream gets one line, numbered `(k)`: what it delivers. Carry over what the brainstorming session already settled (decisions, constraints, rejected options), since each workstream starts in a fresh session: shared ones go in Decisions as they are, and one that concerns a single workstream goes in Decisions prefixed with its number (e.g. `(2) …`). Opt-ins are asked again per workstream.
 2. **File:** write it yourself (no writer or reviewer subagent) at `docs/milestones/M<n>-<topic>.md`, where `<n>` is one more than the highest existing `M<n>` (M1 if none) and `<topic>` is kebab-case. Use the template below; keep it to one screen, about 40 lines, no tables.
-3. **Approve:** ask the operator to review the file. Their approval is the milestone's only gate. Apply requested changes and ask again; on approval commit it (explicit path). If they reject it, delete the file and ask whether to continue `solopowers:workstream-brainstorming` as one workstream where it left off.
+3. **Approve:** ask the operator to review the file. Their approval is the milestone's only gate. Apply requested changes and ask again; on approval set `**Status**: Active` and commit it on the base branch (explicit path); until then it stays uncommitted and is not a milestone. If they reject it, delete the file and ask whether to continue `solopowers:workstream-brainstorming` as one workstream where it left off.
 4. **Hand off:** give the operator a kickoff prompt for the first workstream in a fenced block, to start in a fresh session:
    ```text
    Use solopowers:workstream-brainstorming for M<n> workstream 1: <title>.
@@ -48,7 +48,7 @@ Inside a milestone workstream, a signal is the operator's call: tell them, and t
 # M<n>: <Title>
 
 **Date**: YYYY-MM-DD
-**Status**: Active / Done
+**Status**: Draft / Active / Done
 
 ## Outcome
 2-4 lines: what the operator has when every workstream is done.
@@ -69,6 +69,6 @@ Listed in merge order; `(k)` is a fixed ID, never renumbered or reused.
 
 ## Starting One
 
-The milestone file groups and orders workstreams and holds their shared Decisions; it tracks no progress (each workstream's `brief.md` `**Status**` is its progress). When `solopowers:workstream-brainstorming` starts a milestone workstream: read the milestone file, scope the workstream to its line, and do not reopen its Decisions. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is the line's `(k)` ID, and the writer copies the Decisions that apply to it.
+The milestone file groups and orders workstreams and holds their shared Decisions; it tracks no progress (each workstream's `brief.md` `**Status**` is its progress). When `solopowers:workstream-brainstorming` starts a milestone workstream: read the milestone file, then look for a `brief.md` already tagged `**Milestone**: M<n>, workstream <k>` on the base branch and on `ws/*` branches (e.g. `git grep` over those refs); if one exists, tell the operator and continue that workstream rather than starting a second. If a line above it in the list has no tagged `brief.md` with `**Status**: Done` on the base branch and is not `(dropped)`, tell the operator: it should merge first. Scope the workstream to its line and do not reopen its Decisions. Its `brief.md` gets `**Milestone**: M<n>, workstream <k>`, where `<k>` is the line's `(k)` ID, and the writer copies the Decisions that apply to it.
 
-After approval the file belongs to the operator: adding, reordering or dropping lines (a prerequisite found mid-workstream, a changed plan) and setting `**Status**: Done` are their edits. Make them only when asked; keep `(k)` IDs fixed (a new line takes one more than the highest, and list position is the merge order).
+After approval the file belongs to the operator: adding, reordering or dropping lines (a prerequisite found mid-workstream, a changed plan) and setting `**Status**: Done` are their edits. Make them only when asked; keep `(k)` IDs fixed: a dropped line stays, marked `(dropped)`, a new line takes one more than the highest, and list position is the merge order.
