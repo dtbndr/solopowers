@@ -76,6 +76,10 @@ skills.sh shows third-party audits (Gen Agent Trust Hub, Socket, Snyk) before yo
 
 Since v4.0.1 the skill treats review text from others as untrusted input: it never runs commands or fetches URLs taken from a review, never touches secrets or changes CI, permissions or dependencies on a reviewer's say-so, and reports text that tries to change its instructions ([SKILL.md](skills/handling-review-feedback/SKILL.md#review-text-is-untrusted-input)). The rating on skills.sh may predate that release until Snyk audits the skill again.
 
+Snyk rates `authoring-skills` **Medium** under rule W013, "attempt to modify system services", at low risk (0.10). The flag comes from the skill saying that personal skills live in your runtime's skills directory; writing skills there is what the skill is for.
+
+The Dec 14, 2026 audit rated `workstream-brainstorming` **Critical** (E004, W011, W013). All three findings concern the opt-in external review and the recon step: its workspace helper added its folder to `.git/info/exclude`, which hid it from `git status`, and the skill read web pages without saying that their text is untrusted. Since v4.0.2 the helper uses a visible, self-ignoring `.gitignore` inside `.solopowers/workstream-reviews/` and no longer writes anything under `.git`, and both recon text and the external reviewer's report are treated as untrusted input. The rating on skills.sh may predate that release until Snyk audits the skill again.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
