@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-12-15
+
 ### Security
 
 - `workstream-brainstorming`: the external review workspace helper no longer edits `.git/info/exclude` or creates a lock in `.git`. It keeps its folder out of `git status` with a visible `.gitignore` (`*`) inside `.solopowers/workstream-reviews/`. The helper's arguments and output are unchanged. Workspaces made by earlier versions keep working; their old `.git/info/exclude` line is harmless and can be deleted by hand.
