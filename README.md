@@ -50,14 +50,17 @@ Workstream folders are stored at `docs/workstreams/YYYY-MM-DD-<topic>/`. `workst
 ```text
 skills/<skill-name>/SKILL.md  # Skill definitions, with supporting docs/scripts as needed
 tests/                        # Skill validation scripts
+.github/                      # CI (verify workflow) and PR template
 AGENTS.md, CLAUDE.md          # Agent guidance
+CHANGELOG.md                  # Release notes (Keep a Changelog)
+CONTRIBUTING.md               # How to contribute
 ```
 
 ## Install
 
 ```bash
-# From local path
-npx skills add ~/Development/skills-ws/solopowers
+# From a local clone
+npx skills add /path/to/solopowers
 
 # From GitHub (tracks main)
 npx skills add https://github.com/dtbndr/solopowers

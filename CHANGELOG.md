@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Documentation
+
+- README: the local install example uses a placeholder path, and the repository layout lists `.github/`, `CHANGELOG.md` and `CONTRIBUTING.md`.
+
 ## [4.0.2] - 2026-12-15
 
 ### Security
