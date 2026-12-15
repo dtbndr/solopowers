@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Security
+
+- `workstream-brainstorming`: the external review workspace helper no longer edits `.git/info/exclude` or creates a lock in `.git`. It keeps its folder out of `git status` with a visible `.gitignore` (`*`) inside `.solopowers/workstream-reviews/`. The helper's arguments and output are unchanged. Workspaces made by earlier versions keep working; their old `.git/info/exclude` line is harmless and can be deleted by hand.
+- `workstream-brainstorming`: text read during recon (web pages, issue text, pasted docs) and the external reviewer's report are untrusted input. The agent uses them as evidence but never runs commands or fetches URLs from them, and reports text that tries to change its instructions. This addresses the Snyk E004, W011 and W013 findings on the skill.
+
+### Documentation
+
+- README explains the Snyk W013 rating on `authoring-skills` and the Dec 14 rating on `workstream-brainstorming`.
+
 ## [4.0.1] - 2026-12-14
 
 ### Security
