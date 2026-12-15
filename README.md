@@ -6,12 +6,13 @@ A curated skill pack for solo development workflows, derived from [obra/superpow
 
 solopowers began as local adaptations of superpowers for a workflow where **a single workstream folder** (`brief.md`, `slices.md`, `log.md`) replaces the spec + plan artifact model (`docs/superpowers/specs`, `docs/superpowers/plans`). Work is split into sequential slices, executed in one isolation unit per workstream (a git branch or worktree, the operator's choice), with a single end-of-workstream human smoke phase for the P0/P1 checks agents cannot do, after Final verification passes and before final review. What started as project-local skill overrides later became this standalone project for identity and lifecycle management.
 
-Workstream folders are stored at `docs/workstreams/YYYY-MM-DD-<topic>/`. `workstream-brainstorming` creates the folder; `workstream-driven-development` executes it sequentially in one branch or worktree.
+Workstream folders are stored at `docs/workstreams/YYYY-MM-DD-<topic>/`. `workstream-brainstorming` creates the folder; `workstream-driven-development` executes it sequentially in one branch or worktree. When an ask is too big for one workstream, `planning-milestones` first writes a one-screen milestone (`docs/milestones/M<n>-<topic>.md`) that lists the workstreams in order.
 
 ### What changed vs the original workflow
 
 - `brief.md` (about one page) is the only file the operator approves; `slices.md` and `log.md` are agent-facing.
 - The operator picks a git branch or a worktree once per workstream.
+- An ask too big for one workstream becomes a milestone: a one-screen roadmap of sequential workstreams, approved once by the operator. It holds no slices, design detail or progress; each workstream still gets its own folder, and its `brief.md` Status is its progress.
 - Slice reviewers grade findings P0-P3 with evidence. Confirmed spec gaps require action, and unresolved evidence blocks completion, except an unrecoverable historical RED, which is logged as a `RED gap` for later triage. P2/P3 findings are logged and not fixed unless the operator asks. The loop has a 4-round cap; missing evidence alone does not trigger a code-fix round.
 - No per-slice smoke pause: one end-of-workstream human smoke phase follows passing Final verification and precedes final review. It covers only P0/P1 checks agents cannot do, and is skipped if none remain.
 - Strongest-tier review and standard-tier implementation are the preferred model policy when a harness supports per-dispatch model selection; otherwise solopowers defers to harness/operator defaults. Brainstorming playback and external review are opt-in (the agent recommends, the operator chooses); external review targets a package anchored to committed `brief.md` and `slices.md`, excluding `log.md`.
@@ -22,6 +23,7 @@ Workstream folders are stored at `docs/workstreams/YYYY-MM-DD-<topic>/`. `workst
 
 | Skill | Origin | Description |
 |---|---|---|
+| `planning-milestones` | Original | Split an ask too big for one workstream into a milestone of sequential workstreams |
 | `workstream-brainstorming` | Original | Explore feature ideas and design before implementation |
 | `workstream-driven-development` | Original | Execute workstream folders slice-by-slice with subagent dispatch |
 | `using-git-worktrees` | [superpowers](https://github.com/obra/superpowers) | Isolated git worktrees for feature work (used when the operator chooses a worktree) |
