@@ -12,18 +12,11 @@ stem=$(printf '%s' "$path" | sed 's#[^A-Za-z0-9._-]#-#g; s#-\{2,\}#-#g; s#^-\|-$
 digest=$(printf '%s' "$path" | shasum -a 256 | awk '{print $1}')
 rel=".solopowers/workstream-reviews/${stem}-${digest:0:12}"
 dir="$root/$rel"
-# .git/info/exclude is repository-local metadata: it prevents status noise without
-# adding a file to the project tree.  A mkdir lock serializes concurrent updates.
-exclude="$root/$(git rev-parse --git-path info/exclude)"
-lock="$root/$(git rev-parse --git-path external-review-workspace.lock)"
-locked=false
-for _ in $(seq 1 100); do if mkdir "$lock" 2>/dev/null; then locked=true; break; fi; sleep 0.01; done
-[ "$locked" = true ] || { echo 'workspace setup is busy; retry' >&2; exit 6; }
-trap 'rmdir "$lock"' EXIT
-pattern="/$rel/"
+# The reviews folder ignores itself through its own visible .gitignore ("*"), so the
+# workspace stays out of `git status` without editing anything under .git.
 mkdir -p "$dir/packages" "$dir/reports" "$dir/drafts"
-touch "$exclude"
-if ! grep -Fqx -- "$pattern" "$exclude"; then printf '\n# solopowers external review workspace\n%s\n' "$pattern" >> "$exclude"; fi
+ignore="$root/.solopowers/workstream-reviews/.gitignore"
+[ -f "$ignore" ] || (set -o noclobber; printf '# solopowers external review workspace (local only)\n*\n' > "$ignore") 2>/dev/null || [ -f "$ignore" ]
 # Prove the workspace is ignored before returning it.
-git check-ignore -q "$rel/.ignore-probe" || { echo 'failed to configure ignored workspace' >&2; exit 5; }
+git check-ignore -q "$rel/.ignore-probe" || { echo "workspace is not ignored; check $ignore" >&2; exit 5; }
 printf '%s\n' "$dir"
